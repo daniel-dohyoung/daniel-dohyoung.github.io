@@ -34,6 +34,12 @@ a.button.primary:hover { background: var(--accent); }
 .hero-metrics { max-width: 39rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem 1.2rem; border-top: 1px solid var(--line); margin-top: 1.85rem; padding-top: 1rem; }
 .hero-metrics dt { color: var(--muted); font-size: .78rem; }
 .hero-metrics dd { margin: 0; color: var(--accent-dark); font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-weight: 760; line-height: 1.25; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+:root[data-theme="orange"] .hero-metrics dd { color: var(--accent); }
+:root[data-theme="orange"] a.button.primary { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+:root[data-theme="orange"] a.button.primary:hover { background: #b83a00; border-color: #b83a00; color: #fff; }
+:root[data-theme="orange"] a.button:not(.primary) { border-color: var(--accent); color: var(--accent-dark); }
+:root[data-theme="orange"] a.button:not(.primary):hover { background: var(--accent-soft); }
+:root[data-theme="orange"] .case-metrics dd { color: var(--accent); }
 
 .home-section { display: grid; grid-template-columns: minmax(10rem, .62fr) minmax(0, 2fr); gap: clamp(1.2rem, 4vw, 3.2rem); border-top: 1px solid var(--line); padding: clamp(2.2rem, 6vw, 4rem) 0; }
 .home-section .section-heading { align-self: start; }

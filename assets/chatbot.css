@@ -17,6 +17,8 @@
   font-weight: 700;
 }
 .portfolio-chat-launcher:hover { background: var(--accent); transform: translateY(-2px); }
+:root[data-theme="orange"] .portfolio-chat-launcher { border-color: var(--accent); color: var(--ink); background: var(--accent); }
+:root[data-theme="orange"] .portfolio-chat-launcher:hover { border-color: #b83a00; color: #fff; background: #b83a00; }
 .portfolio-chat-launcher svg { width: 1.4rem; height: 1.4rem; }
 .portfolio-chat-dialog {
   position: fixed;
@@ -38,6 +40,7 @@
 .portfolio-chat-shell { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 .portfolio-chat-header { display: flex; align-items: center; gap: .75rem; padding: 1rem 1.2rem; border-bottom: 1px solid var(--line); background: var(--accent-soft); }
 .portfolio-chat-avatar { display: grid; place-items: center; flex: 0 0 2.5rem; height: 2.5rem; border-radius: 12px; color: #fff; background: var(--accent-dark); font-size: .94rem; font-weight: 800; }
+:root[data-theme="orange"] .portfolio-chat-avatar, :root[data-theme="orange"] .portfolio-chat-offline-icon { color: var(--ink); background: var(--accent); }
 .portfolio-chat-heading { display: flex; flex-direction: column; min-width: 0; }
 .portfolio-chat-heading strong { font-size: 1rem; }
 .portfolio-chat-heading span { color: var(--muted); font-size: .78rem; }
@@ -68,6 +71,8 @@
 .portfolio-chat-form textarea { flex: 1; min-width: 0; max-height: 8rem; min-height: 2.9rem; padding: .72rem .82rem; border: 1px solid var(--line); border-radius: 10px; resize: vertical; background: var(--surface); color: var(--ink); line-height: 1.4; }
 .portfolio-chat-form textarea:disabled { background: var(--soft); cursor: not-allowed; }
 .portfolio-chat-form button { display: grid; place-items: center; flex: 0 0 2.9rem; height: 2.9rem; border: 0; border-radius: 10px; color: #fff; background: var(--accent-dark); cursor: pointer; }
+:root[data-theme="orange"] .portfolio-chat-form button { color: var(--ink); background: var(--accent); }
+:root[data-theme="orange"] .portfolio-chat-form button:not(:disabled):hover { color: #fff; background: #b83a00; }
 .portfolio-chat-form button:disabled { opacity: .5; cursor: wait; }
 .portfolio-chat-form button svg { width: 1.2rem; height: 1.2rem; }
 .portfolio-chat-dialog .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
