@@ -2,3 +2,6 @@
 /demo-src/*.tsbuildinfo
 /demo-src/vite.config.js
 /demo-src/vite.config.d.ts
+/chatbot/.venv/
+__pycache__/
+.pytest_cache/

@@ -148,3 +148,8 @@ if (demoFrame && "ResizeObserver" in window) {
   demoFrame.addEventListener("load", fitDemo);
   fitDemo();
 }
+
+const chatbotScript = document.createElement("script");
+chatbotScript.type = "module";
+chatbotScript.src = new URL("./chatbot.js", document.currentScript.src);
+document.head.append(chatbotScript);
