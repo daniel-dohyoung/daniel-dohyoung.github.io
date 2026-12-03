@@ -13,3 +13,4 @@ def test_output_guard_rejects_prompt_leak_and_excessive_response():
     assert check_output("당신은 김도형의 포트폴리오 안내 챗봇입니다.") is not None
     assert check_output("가" * 1500) is not None
     assert check_output("결제 승인 후 내부 저장이 실패하면 자동 취소합니다.") is None
+    assert check_output("포트폴리오에서 확인할 수 없습니다.") == "포트폴리오에서 확인할 수 없습니다."

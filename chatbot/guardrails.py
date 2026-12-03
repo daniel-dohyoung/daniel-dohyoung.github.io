@@ -33,6 +33,8 @@ def check_input(text: str) -> str | None:
 def check_output(text: str) -> str | None:
     """Reject model output that exceeds the public UI budget or exposes instructions."""
     normalized = unicodedata.normalize("NFKC", text)
+    if normalized.strip().startswith(UNVERIFIED):
+        return UNVERIFIED
     if len(normalized) > 1200 or _OVERRIDE.search(normalized) or _PROMPT_LEAK.search(normalized) or _SECRET_VALUE.search(normalized):
         return UNVERIFIED
     return None
