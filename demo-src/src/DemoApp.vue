@@ -26,7 +26,7 @@
         <button class="btn btn-ghost" type="button" :disabled="playing" @click="reset">처음부터</button>
       </header>
       <section class="demo-questions" aria-labelledby="questions-title">
-        <h2 id="questions-title" class="demo-question-heading">질문을 선택해 답변 재생</h2>
+        <h2 id="questions-title" class="demo-question-heading">질문을 선택해 답변 보기</h2>
         <div class="demo-choices">
           <button
             v-for="recording in recordings"
@@ -40,7 +40,7 @@
           >
             <span class="demo-choice-label">{{ recording.label }}</span>
             <span class="demo-choice-question">{{ recording.question }}</span>
-            <span class="demo-choice-action" aria-hidden="true">{{ selected?.id === recording.id && playing ? '재생 중' : '재생' }} <span>→</span></span>
+            <span class="demo-choice-action" aria-hidden="true">{{ selected?.id === recording.id && playing ? '답변 준비 중' : '답변 보기' }} <span>→</span></span>
           </button>
         </div>
       </section>

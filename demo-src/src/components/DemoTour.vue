@@ -25,7 +25,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 
 const storageKey = "graphrag-demo-tour-seen-v1";
 const steps = [
-  { target: ".demo-choice", title: "질문을 선택하세요", body: "예시 질문 카드를 누르면 저장된 실제 실행 기록이 재생됩니다." },
+  { target: ".demo-choice", title: "질문을 선택하세요", body: "예시 질문을 누르면 실제 실행 기록의 답변과 요청 흐름을 볼 수 있습니다." },
   { target: ".chat-column > .panel", title: "답변과 출처 확인", body: "선택한 질문의 답변이 채팅에 나타납니다. 답변 아래에는 사용한 출처도 표시됩니다." },
   { target: ".flow-head", title: "요청 흐름 살펴보기", body: "모델과 도구가 거친 단계를 그림과 실행 로그에서 확인하세요. 단계 제목을 누르면 세부 정보가 열립니다." },
   { target: "#videos .demo-section-heading", title: "실제 앱 시연", body: "아래 영상에서는 개발 중 실제 앱에서 녹화한 요청 흐름과 도구 호출을 볼 수 있습니다." },
