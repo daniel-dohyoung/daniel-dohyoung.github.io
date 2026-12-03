@@ -13,61 +13,63 @@
     <header class="demo-intro" v-if="!embedded">
       <p class="demo-eyebrow">금융 리서치 · 실행 데모</p>
       <h1 id="demo-title">투자 비서 Agent</h1>
-      <p>질문을 선택하면 실제 답변이 채팅에 나타납니다. 옆의 요청 흐름에서 모델이 선택한 도구와 각 단계의 결과를 확인할 수 있습니다.</p>
+      <p>질문을 선택하면 실제 답변이 채팅에 나타납니다. 아래 요청 흐름에서 모델이 선택한 도구와 각 단계의 결과를 확인할 수 있습니다.</p>
       <DemoTour />
     </header>
 
-    <section class="demo-questions" aria-labelledby="questions-title">
-      <div class="demo-section-heading">
-        <h2 id="questions-title">질문을 눌러 실행 기록 보기</h2>
-        <p>2026년 12월 2일 실행 기록입니다. 단계별 시간은 당시 측정값입니다.</p>
-      </div>
-      <div class="demo-choices">
-        <button
-          v-for="recording in recordings"
-          :key="recording.id"
-          type="button"
-          class="demo-choice"
-          :data-case="recording.id"
-          :aria-pressed="selected?.id === recording.id"
-          :disabled="playing"
-          @click="replay(recording)"
-        >
-          <span class="demo-choice-label">{{ recording.label }}</span>
-          <span class="demo-choice-question">{{ recording.question }}</span>
-          <span class="demo-choice-action" aria-hidden="true">{{ selected?.id === recording.id && playing ? '재생 중' : '답변 재생' }} <span>→</span></span>
-        </button>
+    <section class="demo-workspace" aria-label="투자 비서 실행 기록 채팅">
+      <header class="demo-workspace-head">
+        <div>
+          <strong>투자 비서 Agent · 실행 기록 채팅</strong>
+          <p>2026년 12월 2일 실제 백엔드 실행 기록 · 단계별 시간은 당시 측정값</p>
+        </div>
+        <button class="btn btn-ghost" type="button" :disabled="playing" @click="reset">처음부터</button>
+      </header>
+      <section class="demo-questions" aria-labelledby="questions-title">
+        <h2 id="questions-title" class="demo-question-heading">질문을 선택해 답변 재생</h2>
+        <div class="demo-choices">
+          <button
+            v-for="recording in recordings"
+            :key="recording.id"
+            type="button"
+            class="demo-choice"
+            :data-case="recording.id"
+            :aria-pressed="selected?.id === recording.id"
+            :disabled="playing"
+            @click="replay(recording)"
+          >
+            <span class="demo-choice-label">{{ recording.label }}</span>
+            <span class="demo-choice-question">{{ recording.question }}</span>
+            <span class="demo-choice-action" aria-hidden="true">{{ selected?.id === recording.id && playing ? '재생 중' : '재생' }} <span>→</span></span>
+          </button>
+        </div>
+      </section>
+
+      <div class="layout-grid with-flow">
+        <div class="chat-column" :aria-busy="playing">
+          <ChatPanel :key="chatKey" ref="chat" :corp-code="selected?.corpCode ?? ''" />
+
+          <section v-if="!playing && selected?.evaluation" class="card panel demo-evaluation" aria-labelledby="run-eval-title">
+            <h2 id="run-eval-title">이번 응답의 자동 평가</h2>
+            <dl>
+              <div><dt>평가 문항</dt><dd><code>{{ selected.evaluation.id }}</code></dd></div>
+              <div><dt>기대 답변</dt><dd>{{ selected.evaluation.expectedAnswer }}</dd></div>
+              <div>
+                <dt>필수 사실 포함률</dt>
+                <dd>{{ selected.evaluation.factRecall * 100 }}% · 필수 문구 {{ selected.evaluation.mustInclude.join(', ') }}</dd>
+              </div>
+              <div>
+                <dt>기대 도구 사용</dt>
+                <dd>{{ selected.evaluation.toolSelection ? '충족' : '미충족' }} · <code>{{ selected.evaluation.expectedTools.join(', ') }}</code></dd>
+              </div>
+            </dl>
+            <p>정답셋의 필수 문구와 도구 호출 여부를 확인했습니다.</p>
+            <a href="../../projects/graphrag/#evaluation" :target="embedded ? '_top' : undefined">72문항 평가 결과 보기 →</a>
+          </section>
+        </div>
+        <FlowPanel :key="chatKey" />
       </div>
     </section>
-
-    <div class="layout-grid with-flow">
-      <div class="chat-column" :aria-busy="playing">
-        <div v-if="selected" class="demo-run">
-          <strong>{{ selected.company }}</strong>
-          <button class="btn btn-ghost" type="button" :disabled="playing" @click="reset">처음부터</button>
-        </div>
-        <ChatPanel :key="chatKey" ref="chat" :corp-code="selected?.corpCode ?? ''" @replay="selected && replay(selected)" />
-
-        <section v-if="!playing && selected?.evaluation" class="card panel demo-evaluation" aria-labelledby="run-eval-title">
-          <h2 id="run-eval-title">이번 응답의 자동 평가</h2>
-          <dl>
-            <div><dt>평가 문항</dt><dd><code>{{ selected.evaluation.id }}</code></dd></div>
-            <div><dt>기대 답변</dt><dd>{{ selected.evaluation.expectedAnswer }}</dd></div>
-            <div>
-              <dt>필수 사실 포함률</dt>
-              <dd>{{ selected.evaluation.factRecall * 100 }}% · 필수 문구 {{ selected.evaluation.mustInclude.join(', ') }}</dd>
-            </div>
-            <div>
-              <dt>기대 도구 사용</dt>
-              <dd>{{ selected.evaluation.toolSelection ? '충족' : '미충족' }} · <code>{{ selected.evaluation.expectedTools.join(', ') }}</code></dd>
-            </div>
-          </dl>
-          <p>정답셋의 필수 문구와 도구 호출 여부를 확인했습니다.</p>
-          <a href="../../projects/graphrag/#evaluation" :target="embedded ? '_top' : undefined">72문항 평가 결과 보기 →</a>
-        </section>
-      </div>
-      <FlowPanel :key="chatKey" />
-    </div>
 
     <section v-if="!embedded" class="demo-videos" id="videos" aria-labelledby="videos-title">
       <div class="demo-section-heading">

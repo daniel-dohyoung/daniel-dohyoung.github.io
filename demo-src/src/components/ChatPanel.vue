@@ -3,7 +3,7 @@
     <h2 class="card-title">투자 비서 채팅</h2>
 
     <div class="chat-log" ref="chatLogEl" role="log" aria-label="대화 기록">
-      <p v-if="!messages.length" class="demo-chat-empty">위에서 질문을 선택하면 실제 답변이 이곳에 표시됩니다.</p>
+      <p v-if="!messages.length" class="demo-chat-empty">위의 질문 중 하나를 눌러 실행 기록을 확인하세요.</p>
       <div
         v-for="(m, i) in messages"
         :key="i"
@@ -17,27 +17,6 @@
         <span class="typing-dot"></span>
         <span class="typing-dot"></span>
       </div>
-    </div>
-
-    <div class="chat-input-row">
-      <input
-        type="text"
-        class="input"
-        v-model="question"
-        placeholder="위에서 질문을 선택하면 여기에 표시됩니다."
-        aria-label="선택한 질문"
-        readonly
-        @keydown.enter="onEnter"
-      />
-      <button
-        type="button"
-        class="btn btn-primary btn-icon"
-        :disabled="sending || !corpCode || !question"
-        @click="emit('replay')"
-        aria-label="전송"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </button>
     </div>
 
     <h6 v-if="sources.length" class="text-muted section-label">출처</h6>
@@ -65,7 +44,6 @@ import { marked } from "marked";
 import DOMPurify from "dompurify";
 import { streamChat, type ChatProvider, type SourceItem } from "../api";
 import { finishFlow, pushFlow, startFlow } from "../flowStore";
-import { getMessages, getRecentHistory, saveMessage } from "../chatHistory";
 
 marked.setOptions({ breaks: true, gfm: true });
 
@@ -78,14 +56,10 @@ const props = defineProps<{
   corpCode: string;
 }>();
 
-const emit = defineEmits<{ replay: [] }>();
-
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
 }
-
-const HISTORY_LIMIT = 6;
 
 const topK = ref(6);
 const provider = ref<ChatProvider>("deepseek");
@@ -101,23 +75,12 @@ async function scrollToBottom() {
   if (chatLogEl.value) chatLogEl.value.scrollTop = chatLogEl.value.scrollHeight;
 }
 
-async function loadHistory(corpCode: string) {
+function clearConversation() {
   messages.value = [];
   sources.value = [];
-  if (!corpCode) return;
-  const stored = await getMessages(corpCode);
-  messages.value = stored.map((m) => ({ role: m.role, content: m.content }));
-  const last = stored[stored.length - 1];
-  if (last?.sources) sources.value = last.sources;
-  scrollToBottom();
 }
 
-watch(() => props.corpCode, (code) => loadHistory(code), { immediate: true });
-
-function onEnter(e: KeyboardEvent) {
-  if (e.isComposing) return;
-  if (question.value && !sending.value) emit("replay");
-}
+watch(() => props.corpCode, clearConversation, { immediate: true });
 
 async function sendChat() {
   if (sending.value) return;
@@ -125,25 +88,21 @@ async function sendChat() {
   if (!q || !props.corpCode) return;
   const corpCode = props.corpCode;
   sending.value = true;
-  const history = await getRecentHistory(corpCode, HISTORY_LIMIT);
   messages.value.push({ role: "user", content: q });
   scrollToBottom();
-  await saveMessage({ corpCode, role: "user", content: q, createdAt: Date.now() });
   try {
     startFlow();
     const { answer, sources: srcs } = await streamChat(
-      { question: q, corpCode, history, topK: topK.value, provider: provider.value, agent: agent.value },
+      { question: q, corpCode, history: [], topK: topK.value, provider: provider.value, agent: agent.value },
       pushFlow
     );
     finishFlow("answer");
     messages.value.push({ role: "assistant", content: answer });
     sources.value = srcs;
-    await saveMessage({ corpCode, role: "assistant", content: answer, sources: srcs, createdAt: Date.now() });
   } catch (err) {
     finishFlow((err as Error).message.startsWith("연결이 끊겼") ? "disconnected" : "error");
     const message = `오류: ${(err as Error).message}`;
     messages.value.push({ role: "assistant", content: message });
-    await saveMessage({ corpCode, role: "assistant", content: message, createdAt: Date.now() });
   } finally {
     sending.value = false;
     await nextTick();
@@ -151,7 +110,7 @@ async function sendChat() {
   }
 }
 async function askRecorded(prompt: string) {
-  await loadHistory(props.corpCode);
+  clearConversation();
   question.value = prompt;
   await sendChat();
 }
