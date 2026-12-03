@@ -14,11 +14,12 @@
       <p class="demo-eyebrow">금융 리서치 · 실행 데모</p>
       <h1 id="demo-title">투자 비서 Agent</h1>
       <p>질문을 선택하면 실제 답변이 채팅에 나타납니다. 옆의 요청 흐름에서 모델이 선택한 도구와 각 단계의 결과를 확인할 수 있습니다.</p>
+      <DemoTour />
     </header>
 
     <section class="demo-questions" aria-labelledby="questions-title">
       <div class="demo-section-heading">
-        <h2 id="questions-title">질문 선택</h2>
+        <h2 id="questions-title">질문을 눌러 실행 기록 보기</h2>
         <p>2026년 12월 2일 실행 기록입니다. 단계별 시간은 당시 측정값입니다.</p>
       </div>
       <div class="demo-choices">
@@ -32,8 +33,9 @@
           :disabled="playing"
           @click="replay(recording)"
         >
-          <span>{{ recording.label }}</span>
-          {{ recording.question }}
+          <span class="demo-choice-label">{{ recording.label }}</span>
+          <span class="demo-choice-question">{{ recording.question }}</span>
+          <span class="demo-choice-action" aria-hidden="true">{{ selected?.id === recording.id && playing ? '재생 중' : '답변 재생' }} <span>→</span></span>
         </button>
       </div>
     </section>
@@ -90,6 +92,7 @@ import { nextTick, ref } from "vue";
 import { recordings, type Recording } from "./api";
 import ChatPanel from "./components/ChatPanel.vue";
 import FlowPanel from "./components/FlowPanel.vue";
+import DemoTour from "./components/DemoTour.vue";
 import { flowStore } from "./flowStore";
 
 const embedded = new URLSearchParams(window.location.search).get("embed") === "1";
@@ -111,6 +114,12 @@ async function replay(recording: Recording) {
   selected.value = recording;
   playing.value = true;
   await nextTick();
+  if (window.matchMedia("(max-width: 690px)").matches && !embedded) {
+    document.querySelector(".chat-column")?.scrollIntoView({
+      block: "start",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }
   try {
     await chat.value?.askRecorded(recording.question);
   } finally {

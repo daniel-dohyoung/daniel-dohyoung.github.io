@@ -2,6 +2,7 @@ import { createApp } from "vue";
 import DemoApp from "./DemoApp.vue";
 import "../../assets/theme.css";
 import "./style.css";
+import "../../assets/tour.css";
 import "./demo.css";
 
 const themeParam = new URLSearchParams(window.location.search).get("theme")?.toLowerCase();
