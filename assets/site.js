@@ -12,7 +12,8 @@ if (themeFromUrl && !themeNames.includes(themeFromUrl)) {
 
 const toolsPanel = document.createElement("div");
 toolsPanel.className = "portfolio-tools";
-toolsPanel.innerHTML = '<button class="portfolio-tool portfolio-tour-trigger" type="button" aria-label="포트폴리오 둘러보기">둘러보기</button><div class="theme-picker"><button class="portfolio-tool theme-toggle" type="button" aria-expanded="false" aria-controls="portfolio-theme-menu">색상</button><div class="theme-menu" id="portfolio-theme-menu" role="group" aria-label="색상 테마" hidden></div></div>';
+const hasTour = Boolean(document.body.dataset.tour);
+toolsPanel.innerHTML = (hasTour ? '<button class="portfolio-tool portfolio-tour-trigger" type="button" aria-label="이 페이지 둘러보기">둘러보기</button>' : "") + '<div class="theme-picker"><button class="portfolio-tool theme-toggle" type="button" aria-expanded="false" aria-controls="portfolio-theme-menu">색상</button><div class="theme-menu" id="portfolio-theme-menu" role="group" aria-label="색상 테마" hidden></div></div>';
 document.body.append(toolsPanel);
 const themeMenu = toolsPanel.querySelector(".theme-menu");
 const themeToggle = toolsPanel.querySelector(".theme-toggle");
@@ -235,21 +236,13 @@ chatbotScript.type = "module";
 chatbotScript.src = new URL("./chatbot.js?v=orange-buttons-20261203", document.currentScript.src);
 document.head.append(chatbotScript);
 
-const tourTrigger = toolsPanel.querySelector(".portfolio-tour-trigger");
-if (document.body.classList.contains("home-page")) {
+if (hasTour) {
   const tourStyle = document.createElement("link");
   tourStyle.rel = "stylesheet";
-  tourStyle.href = new URL("./tour.css?v=orange-buttons-20261203", document.currentScript.src);
+  tourStyle.href = new URL("./tour.css?v=page-tour-20261203", document.currentScript.src);
   document.head.append(tourStyle);
   const tourScript = document.createElement("script");
-  tourScript.src = new URL("./tour.js?v=orange-buttons-20261203", document.currentScript.src);
+  tourScript.src = new URL("./tour.js?v=page-tour-20261203", document.currentScript.src);
   document.head.append(tourScript);
-  tourTrigger.addEventListener("click", () => document.dispatchEvent(new Event("portfolio:start-tour")));
-} else {
-  tourTrigger.addEventListener("click", () => {
-    const home = new URL("../", document.currentScript.src);
-    home.searchParams.set("tour", "1");
-    if (activeTheme !== "forest") home.searchParams.set("theme", activeTheme);
-    location.href = home.href;
-  });
+  toolsPanel.querySelector(".portfolio-tour-trigger").addEventListener("click", () => document.dispatchEvent(new Event("portfolio:start-tour")));
 }

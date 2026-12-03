@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ERP 프로필 API의 Port 분리",
+    "output": ".archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Daniel0915/Daniel0915.github.io.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "93e3f4cae1b3d2f29964b3a846ad6ea9a5e79bee"
+    }
+  },
+  "components": [
+    {
+      "id": "erpApi",
+      "type": "backend",
+      "label": "Java API",
+      "sublabel": "요청·응답 규격",
+      "pos": [40, 80],
+      "size": [190, 82],
+      "sources": [{ "path": "projects/erp-java-api/index.html", "line": 45, "end_line": 50 }]
+    },
+    {
+      "id": "profileService",
+      "type": "backend",
+      "label": "프로필 업무 서비스",
+      "sublabel": "역할·조직·대상 검사",
+      "pos": [330, 80],
+      "size": [220, 82],
+      "sources": [{ "path": "projects/erp-java-api/index.html", "line": 50, "end_line": 51 }]
+    },
+    {
+      "id": "profilePort",
+      "type": "backend",
+      "label": "Port 인터페이스",
+      "sublabel": "업무와 연동의 경계",
+      "pos": [330, 300],
+      "size": [220, 82],
+      "sources": [{ "path": "projects/erp-java-api/index.html", "line": 50, "end_line": 50 }]
+    },
+    {
+      "id": "platformAdapter",
+      "type": "backend",
+      "label": "외부 연동 구현",
+      "sublabel": "환경별 HTTP 대기시간",
+      "pos": [40, 300],
+      "size": [190, 82],
+      "sources": [{ "path": "projects/erp-java-api/index.html", "line": 50, "end_line": 50 }, { "path": "projects/erp-java-api/index.html", "line": 66, "end_line": 66 }]
+    },
+    {
+      "id": "externalPlatform",
+      "type": "external",
+      "label": "외부 플랫폼 API",
+      "sublabel": "프로필 정보 조회",
+      "pos": [40, 520],
+      "size": [190, 82],
+      "sources": [{ "path": "projects/erp-java-api/index.html", "line": 50, "end_line": 50 }]
+    }
+  ],
+  "connections": [
+    { "id": "request", "from": "erpApi", "to": "profileService", "label": "프로필 조회" },
+    { "id": "dependency", "from": "profileService", "to": "profilePort", "label": "Port 의존", "variant": "emphasis" },
+    { "id": "dispatch", "from": "profilePort", "to": "platformAdapter", "label": "구현체 호출" },
+    { "id": "platformCall", "from": "platformAdapter", "to": "externalPlatform", "label": "HTTP 조회" }
+  ]
+}

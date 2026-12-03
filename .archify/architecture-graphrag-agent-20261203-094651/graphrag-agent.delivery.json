@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2faab18c-b8e2-4479-876c-1e30be5a22ca",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-graphrag-agent-20261203-094651/candidate.json",
+  "output": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-graphrag-agent-20261203-094651/graphrag-agent.html",
+  "specification": {
+    "sha256": "15a7e8e87fa10043f11b4dad87774ba51c0d49d5ec9537fe8d50da5b94c1cbb9",
+    "bytes": 4834
+  },
+  "artifact": {
+    "sha256": "f65fb60a692d6d5321e53f299d9470f390c85f0a80588e0ff21e9bfb75467ff3",
+    "bytes": 758935
+  }
+}

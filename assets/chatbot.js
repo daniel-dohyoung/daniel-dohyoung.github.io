@@ -8,11 +8,14 @@ document.head.append(style);
 const localPreview = ["127.0.0.1", "localhost"].includes(location.hostname);
 const apiBase = (CHAT_API_URL || (localPreview ? "http://127.0.0.1:8765" : "")).replace(/\/$/, "");
 const previewOnly = !apiBase;
+
 const launcher = document.createElement("button");
-launcher.type = "button";
-launcher.className = "portfolio-chat-launcher";
-launcher.setAttribute("aria-label", "포트폴리오 챗봇 열기");
-launcher.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" stroke-width="2.5"/></svg><span>${previewOnly ? "챗봇 미리보기" : "질문하기"}</span>`;
+// TODO: [start] 차후 연동 진행
+// launcher.type = "button";
+// launcher.className = "portfolio-chat-launcher";
+// launcher.setAttribute("aria-label", "포트폴리오 챗봇 열기");
+// launcher.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" stroke-width="2.5"/></svg><span>${previewOnly ? "챗봇 미리보기" : "질문하기"}</span>`;
+// TODO: [end] 차후 연동 진행
 
 const dialog = document.createElement("dialog");
 dialog.className = "portfolio-chat-dialog";

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e7f980fe-2e98-428a-9b1c-9b5a1c1cc095",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-member-auth-20261203-100004/candidate.json",
+  "output": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-member-auth-20261203-100004/member-auth.html",
+  "specification": {
+    "sha256": "4e2a4af3beee58a88f5109dfc4edfb9a429e838f5d0970a4e23d3c5eaf6c20d3",
+    "bytes": 2539
+  },
+  "artifact": {
+    "sha256": "bedcd79310e38bd06ab70f1f5a8b0580e88bb767f6218f20f25b64cee1446243",
+    "bytes": 758498
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3da76fc3-9cc2-4b61-abe8-0210dbcb0e55",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/peter/git/Daniel0915.github.io/.archify/workflow-kafka-push-before-after-20261202-233712/candidate.json",
+  "output": "/Users/peter/git/Daniel0915.github.io/.archify/workflow-kafka-push-before-after-20261202-233712/kafka-push-before-after.html",
+  "specification": {
+    "sha256": "a0e2e7652072c4985daa4fc282589850e37a69534efe6f196b43bcb6a5c75c14",
+    "bytes": 4386
+  },
+  "artifact": {
+    "sha256": "4c57a2f395ae9d6601b3c349e5adc72d6acc0714c7f2715afae0816e11e225de",
+    "bytes": 759177
+  }
+}

@@ -7,9 +7,9 @@
   <title>투자 비서 Agent · 김도형</title>
   <link rel="stylesheet" href="../../assets/theme.css?v=orange-buttons-20261203">
   <link rel="stylesheet" href="../../assets/site.css?v=auth-metrics-20261203">
-  <script src="../../assets/site.js?v=orange-buttons-20261203" defer></script>
+  <script src="../../assets/site.js?v=page-tour-20261203" defer></script>
 </head>
-<body>
+<body data-tour="graphrag">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="site-header">
     <div class="header-inner">
@@ -178,7 +178,7 @@
             <p>기초잔액이나 다른 열의 숫자가 기말 지분율로 저장되는 사례가 있었습니다. 기업 이름과 기말 수치를 원문 표의 해당 칸에서 각각 검증하도록 추출 규칙을 바꿨습니다.</p>
           </li>
           <li>
-            <h3>기업 별칭과 역전의 저주</h3>
+            <h3>기업 별칭과 역전의 저주(The Reversal Curse)</h3>
             <p>“삼전”을 “삼성전자”로 연결하지 못하면 공시 검색이 빗나가고, 별칭 그대로 그래프를 조회하면 결과가 0건이 됩니다. 모델의 기억에 의존하지 않도록 입력 단계에서 14개 기업의 시장 별칭을 공식 이름으로 바꾸고, 대화 기록으로 다시 쓴 질문에도 적용했습니다. 단어 경계와 조사를 확인해 “현대차증권”처럼 별칭을 포함한 다른 회사 이름은 유지하고, 에이전트에는 질문 속 다른 기업의 식별 코드도 전달합니다. <a class="text-link" href="https://github.com/Daniel0915/rag-company-report-py/blob/main/app/company_alias.py">별칭 처리 코드 ↗</a></p>
           </li>
         </ul>

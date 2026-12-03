@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f0ddf082-335c-4fed-a28d-a1da16d75d4f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/candidate.json",
+  "output": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.html",
+  "specification": {
+    "sha256": "241002548559b51f22dd9c96c0d61634c87e82378ed6da55a64b28cbf3b45fca",
+    "bytes": 2489
+  },
+  "artifact": {
+    "sha256": "e225cd0bdcb5deaa6ce6bf2796f13a5e81d04b0e2f45adc2d0071b72b117926f",
+    "bytes": 751314
+  }
+}

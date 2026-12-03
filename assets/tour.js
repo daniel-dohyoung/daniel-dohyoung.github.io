@@ -1,15 +1,41 @@
 (() => {
-  const steps = [
-    { target: "#intro", title: "한눈에 보는 소개", body: "주요 업무와 대표 성과를 먼저 살펴보세요." },
-    { target: "#experience .section-heading", title: "경력 확인", body: "어떤 환경에서 어떤 문제를 해결했는지 경력 순서대로 볼 수 있습니다." },
-    { target: "#projects .section-heading", title: "업무 프로젝트", body: "ERP, 결제, 인증 등 프로젝트 카드를 눌러 해결 과정과 결과를 확인하세요." },
-    { target: "#side-projects .section-heading", title: "사이드 프로젝트", body: "GraphRAG 투자 비서의 구조와 실제 데모를 살펴보세요." },
-    { target: ".theme-toggle", title: "색상 바꾸기", body: "색상 버튼에서 원하는 테마를 고르세요. 선택한 색은 URL에도 반영되어 공유할 수 있습니다." },
-  ];
+  const themeStep = { target: ".theme-toggle", title: "색상 바꾸기", body: "색상 버튼에서 원하는 테마를 고르세요. 선택한 색은 URL에도 반영되어 공유할 수 있습니다." };
+  const tours = {
+    home: {
+      label: "포트폴리오 둘러보기",
+      storageKey: "portfolio-tour-seen-v1",
+      steps: [
+        { target: "#intro", title: "한눈에 보는 소개", body: "주요 업무와 대표 성과를 먼저 살펴보세요." },
+        { target: "#experience .section-heading", title: "경력 확인", body: "어떤 환경에서 어떤 문제를 해결했는지 경력 순서대로 볼 수 있습니다." },
+        { target: "#projects .section-heading", title: "업무 프로젝트", body: "ERP, 결제, 인증 등 프로젝트 카드를 눌러 해결 과정과 결과를 확인하세요." },
+        { target: "#side-projects .section-heading", title: "사이드 프로젝트", body: "GraphRAG 투자 비서의 구조와 실제 데모를 살펴보세요." },
+        themeStep,
+      ],
+    },
+    graphrag: {
+      label: "투자 비서 Agent 둘러보기",
+      storageKey: "portfolio-tour-seen-v1:graphrag",
+      steps: [
+        { target: ".project-hero", title: "프로젝트 소개", body: "어떤 문제를 풀려고 만들었는지와 핵심 기술을 먼저 확인하세요." },
+        { target: ".project-toc", title: "목차로 이동", body: "목차에서 데모, 구조, 기술 스택 등 원하는 섹션으로 바로 이동할 수 있습니다." },
+        { target: "#demo .section-heading", title: "실행 데모", body: "아래 데모에서 예시 질문을 고르면 실제 답변과 출처, 도구 호출 흐름을 볼 수 있습니다. 전체 화면으로도 열 수 있습니다." },
+        { target: "#architecture .section-heading", title: "구조 살펴보기", body: "질문이 모델과 도구, 데이터 저장소를 거쳐 답이 되는 과정을 구조도로 확인하세요." },
+        themeStep,
+      ],
+    },
+  };
+  const tour = tours[document.body.dataset.tour];
+  if (!tour) return;
+
+  let steps = [];
   let current = -1;
   let highlight;
   let card;
   let previousFocus;
+
+  function markSeen() {
+    try { localStorage.setItem(tour.storageKey, "1"); } catch (_) { /* Storage can be unavailable. */ }
+  }
 
   function closeTour() {
     if (current < 0) return;
@@ -19,7 +45,7 @@
     window.removeEventListener("scroll", position, true);
     window.removeEventListener("resize", position);
     document.removeEventListener("keydown", onKeydown);
-    try { localStorage.setItem("portfolio-tour-seen-v1", "1"); } catch (_) { /* Storage can be unavailable. */ }
+    markSeen();
     previousFocus?.focus();
   }
 
@@ -74,6 +100,9 @@
 
   function startTour() {
     if (current >= 0) return;
+    steps = tour.steps.filter((step) => document.querySelector(step.target)?.getClientRects().length);
+    if (!steps.length) return;
+    markSeen();
     previousFocus = document.activeElement;
     highlight = document.createElement("div");
     highlight.className = "portfolio-tour-highlight";
@@ -82,7 +111,7 @@
     card.className = "portfolio-tour-card";
     card.setAttribute("role", "dialog");
     card.setAttribute("aria-modal", "true");
-    card.setAttribute("aria-label", "포트폴리오 둘러보기");
+    card.setAttribute("aria-label", tour.label);
     card.innerHTML = '<p class="portfolio-tour-progress"></p><h2></h2><p class="portfolio-tour-description"></p><div class="portfolio-tour-dots" aria-hidden="true"></div><div class="portfolio-tour-actions"><button type="button" class="tour-skip">건너뛰기</button><button type="button" class="tour-prev">이전</button><button type="button" class="tour-next">다음</button></div>';
     document.body.append(highlight, card);
     card.querySelector(".tour-skip").addEventListener("click", closeTour);
@@ -93,15 +122,10 @@
     window.addEventListener("resize", position);
     document.addEventListener("keydown", onKeydown);
     render();
-    const url = new URL(location.href);
-    if (url.searchParams.has("tour")) { url.searchParams.delete("tour"); history.replaceState(null, "", url); }
   }
 
   document.addEventListener("portfolio:start-tour", startTour);
-  const params = new URLSearchParams(location.search);
   let seen = false;
-  try { seen = localStorage.getItem("portfolio-tour-seen-v1") === "1"; } catch (_) { /* Storage can be unavailable. */ }
-  if (params.get("tour") === "1" || (!seen && !location.hash && params.get("tour") !== "0")) {
-    setTimeout(startTour, 850);
-  }
+  try { seen = localStorage.getItem(tour.storageKey) === "1"; } catch (_) { /* Storage can be unavailable. */ }
+  if (!seen) setTimeout(startTour, 850);
 })();

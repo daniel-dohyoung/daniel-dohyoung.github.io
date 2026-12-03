@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "981fb56f-c813-4dc0-8a43-7e7fd7ff986a",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/peter/git/Daniel0915.github.io/.archify/workflow-toss-auto-cancel-20261202-232113/candidate.json",
+  "output": "/Users/peter/git/Daniel0915.github.io/.archify/workflow-toss-auto-cancel-20261202-232113/toss-auto-cancel.html",
+  "specification": {
+    "sha256": "d04ee41ffdc42fbd693fcabdbd59efd777e25346d7938432c34a035960a0aa95",
+    "bytes": 1715
+  },
+  "artifact": {
+    "sha256": "c2160752d8dceac029615e3ba567aa28ce27b45c06b0a74bd7b35fcfad4f5256",
+    "bytes": 749002
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "81e72b26-71ee-4fea-b1c1-c3c1c86be7cf",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-web-chat-notifications-20261203-095359/candidate.json",
+  "output": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-web-chat-notifications-20261203-095359/web-chat-notifications.html",
+  "specification": {
+    "sha256": "2b572d7b662ca78c47eed8c411cbe7af3cae4efcff074e1dd0f238c24a5a88c5",
+    "bytes": 2316
+  },
+  "artifact": {
+    "sha256": "978ab70413023762d7c3f304e724998ad9d570b692be3d05106f6e25ed43fe0a",
+    "bytes": 755215
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-02T13:58:04.638Z",
+  "specification": {
+    "path": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/candidate.json",
+    "sha256": "c8168b425d6a5a6b982a762aa5932ac2c45a3c53fd37dc18fd7ce8d2974f6592",
+    "bytes": 2507
+  },
+  "artifact": {
+    "path": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.html",
+    "sha256": "2d57f37afa2a38172d24becefa4545a2e5fb7cda6666c90c2cf57e8477f84e70",
+    "bytes": 751347
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/Users/peter/.nvm/versions/node/v24.20.0/bin/node",
+        "/Users/peter/.codex/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/candidate.json",
+        "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/peter/git/Daniel0915.github.io",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "c8168b425d6a5a6b982a762aa5932ac2c45a3c53fd37dc18fd7ce8d2974f6592",
+          "bytes": 2507
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 426,
+      "command": [
+        "/Users/peter/.nvm/versions/node/v24.20.0/bin/node",
+        "/Users/peter/.codex/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/candidate.json",
+        "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/peter/git/Daniel0915.github.io",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "4bfd106b-da11-4bca-9712-0800bd8b6e11",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/candidate.json",
+        "output": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.html",
+        "specification": {
+          "sha256": "c8168b425d6a5a6b982a762aa5932ac2c45a3c53fd37dc18fd7ce8d2974f6592",
+          "bytes": 2507
+        },
+        "artifact": {
+          "sha256": "2d57f37afa2a38172d24becefa4545a2e5fb7cda6666c90c2cf57e8477f84e70",
+          "bytes": 751347
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/Daniel0915/Daniel0915.github.io",
+          "revision": "93e3f4cae1b3d2f29964b3a846ad6ea9a5e79bee",
+          "references": 6
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 115,
+      "command": [
+        "/Users/peter/.nvm/versions/node/v24.20.0/bin/node",
+        "/Users/peter/.codex/skills/archify/bin/archify.mjs",
+        "check",
+        "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.html",
+        "artifact": {
+          "sha256": "2d57f37afa2a38172d24becefa4545a2e5fb7cda6666c90c2cf57e8477f84e70",
+          "bytes": 751347
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 116,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 8,
+            "maxBends": 0,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 95,
+            "minInteriorSegmentPx": null,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 80,
+            "emptyTopRatio": 0.17,
+            "occupiedTop": 80,
+            "viewBoxTop": 0,
+            "canvasHeight": 470,
+            "typicalNodeHeight": 82,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "actualReaderWidth": 960,
+            "desiredReaderWidth": 960,
+            "viewportCap": 1376,
+            "limit": "source-size",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "edge",
+              "id": "request",
+              "from": "erpApi",
+              "to": "profileService"
+            },
+            "minimumSourceTextPx": 8,
+            "minimumProjectedTextPx": 8,
+            "semanticTextCount": 14
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "4bfd106b-da11-4bca-9712-0800bd8b6e11"
+      }
+    },
+    "browser-check": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 7,
+      "command": [
+        "/Users/peter/.nvm/versions/node/v24.20.0/bin/node",
+        "/Users/peter/.codex/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "fail",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "4bfd106b-da11-4bca-9712-0800bd8b6e11",
+        "artifact": {
+          "path": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.html",
+          "sha256": "2d57f37afa2a38172d24becefa4545a2e5fb7cda6666c90c2cf57e8477f84e70",
+          "bytes": 751347
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "not-checked",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/evidence-path-conflict",
+            "severity": "error",
+            "message": "browser-check will not replace the existing unowned evidence path \"/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.browser-check.json\".",
+            "subject": {
+              "artifact": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.html",
+              "evidencePath": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.browser-check.json"
+            },
+            "evidence": {
+              "reason": {
+                "code": "ownership-artifact-mismatch"
+              }
+            },
+            "supportedFixes": [
+              "move the conflicting file aside, or choose a separate --out-dir, then rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "fail",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "fail",
+          "viewports": []
+        },
+        "readability": {
+          "status": "fail",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "fail",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "erp-profile-port.browser-check.json",
+          "files": []
+        },
+        "error": "browser-check will not replace the existing unowned evidence path \"/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.browser-check.json\"."
+      }
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/evidence-path-conflict",
+      "severity": "error",
+      "message": "browser-check will not replace the existing unowned evidence path \"/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.browser-check.json\".",
+      "subject": {
+        "artifact": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.html",
+        "evidencePath": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.browser-check.json"
+      },
+      "evidence": {
+        "reason": {
+          "code": "ownership-artifact-mismatch"
+        }
+      },
+      "supportedFixes": [
+        "move the conflicting file aside, or choose a separate --out-dir, then rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.finalize.json",
+    "summaryReceipt": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.finalize-summary.json",
+    "browserCheckReceipt": "/Users/peter/git/Daniel0915.github.io/.archify/architecture-erp-profile-port-20261202-225629/erp-profile-port.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-02T13:58:05.368Z",
+  "durationMs": 730,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.0.0",
+    "availableVersion": "3.3.4",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.4",
+    "severity": "normal",
+    "checkedAt": "2026-12-02T05:34:25.172Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.0.0 → 3.3.4. A previous check at 2026-12-02T05:34:25.172Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.4. The installed Skill has not changed; ask to snooze or ignore this reminder.",
+    "eventKey": "archify@sha256:5fe3dc8ea44ba520fb85bdd7ab7f0ceff6ee8c8957eef91d6540dc947d8c5f99"
+  }
+}
