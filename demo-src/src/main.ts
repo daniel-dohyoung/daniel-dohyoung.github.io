@@ -5,13 +5,13 @@ import "./style.css";
 import "./demo.css";
 
 const themeParam = new URLSearchParams(window.location.search).get("theme")?.toLowerCase();
-const theme = themeParam === "pwc" ? "orange" : themeParam;
-if (themeParam === "pwc") {
+const theme = themeParam && ["orange", "ocean", "plum", "slate"].includes(themeParam) ? themeParam : null;
+if (themeParam && !theme) {
   const normalizedUrl = new URL(location.href);
-  normalizedUrl.searchParams.set("theme", "orange");
+  normalizedUrl.searchParams.delete("theme");
   history.replaceState(null, "", normalizedUrl);
 }
-if (theme && ["orange", "ocean", "plum", "slate"].includes(theme)) {
+if (theme) {
   document.documentElement.dataset.theme = theme;
   document.addEventListener("click", (event) => {
     const anchor = (event.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;

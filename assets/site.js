@@ -2,11 +2,11 @@ const themeNames = ["forest", "orange", "ocean", "plum", "slate"];
 const themeLabels = { forest: "포레스트", orange: "오렌지", ocean: "오션", plum: "플럼", slate: "슬레이트" };
 const themeSwatches = { forest: "#2b5d52", orange: "rgb(253, 81, 8)", ocean: "#126783", plum: "#795083", slate: "#506982" };
 const themeFromUrl = new URLSearchParams(location.search).get("theme")?.toLowerCase();
-let activeTheme = themeFromUrl === "pwc" ? "orange" : themeNames.includes(themeFromUrl) ? themeFromUrl : "forest";
+let activeTheme = themeNames.includes(themeFromUrl) ? themeFromUrl : "forest";
 document.documentElement.dataset.theme = activeTheme;
-if (themeFromUrl === "pwc") {
+if (themeFromUrl && !themeNames.includes(themeFromUrl)) {
   const normalizedUrl = new URL(location.href);
-  normalizedUrl.searchParams.set("theme", "orange");
+  normalizedUrl.searchParams.delete("theme");
   history.replaceState(null, "", normalizedUrl);
 }
 
