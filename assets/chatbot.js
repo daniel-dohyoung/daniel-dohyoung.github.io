@@ -7,34 +7,35 @@ document.head.append(style);
 
 const localPreview = ["127.0.0.1", "localhost"].includes(location.hostname);
 const apiBase = (CHAT_API_URL || (localPreview ? "http://127.0.0.1:8765" : "")).replace(/\/$/, "");
-if (apiBase) {
+const previewOnly = !apiBase;
 const launcher = document.createElement("button");
 launcher.type = "button";
 launcher.className = "portfolio-chat-launcher";
 launcher.setAttribute("aria-label", "포트폴리오 챗봇 열기");
-launcher.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" stroke-width="2.5"/></svg><span>질문하기</span>';
+launcher.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" stroke-width="2.5"/></svg><span>${previewOnly ? "챗봇 미리보기" : "질문하기"}</span>`;
 
 const dialog = document.createElement("dialog");
 dialog.className = "portfolio-chat-dialog";
+dialog.classList.toggle("is-offline", previewOnly);
 dialog.setAttribute("aria-label", "김도형 포트폴리오 챗봇");
 dialog.innerHTML = `
   <div class="portfolio-chat-shell">
     <header class="portfolio-chat-header">
       <div class="portfolio-chat-avatar" aria-hidden="true">김</div>
-      <div class="portfolio-chat-heading"><strong>포트폴리오 도우미</strong><span>김도형의 경력과 프로젝트를 물어보세요</span></div>
+      <div class="portfolio-chat-heading"><strong>포트폴리오 도우미</strong><span>${previewOnly ? "공개 채팅 연결 준비 중" : "김도형의 경력과 프로젝트를 물어보세요"}</span></div>
       <button class="portfolio-chat-close" type="button" aria-label="챗봇 닫기">×</button>
     </header>
-    <div class="portfolio-chat-notice">답변은 포트폴리오 내용을 바탕으로 생성됩니다. 출처 링크에서 원문을 확인할 수 있습니다.</div>
+    <div class="portfolio-chat-notice">${previewOnly ? "현재는 챗봇 화면을 미리 볼 수 있습니다. 질문 기능은 연결 후 열립니다." : "답변은 포트폴리오 내용을 바탕으로 생성됩니다. 출처 링크에서 원문을 확인할 수 있습니다."}</div>
     <div class="portfolio-chat-messages" role="log" aria-label="대화 내용" aria-live="polite"></div>
-    <div class="portfolio-chat-suggestions" aria-label="추천 질문">
-      <button type="button">어떤 백엔드 경험이 있나요?</button>
-      <button type="button">결제 문제를 어떻게 해결했나요?</button>
-      <button type="button">GraphRAG 프로젝트는 무엇인가요?</button>
+    <div class="portfolio-chat-suggestions" aria-label="${previewOnly ? "질문 예시" : "추천 질문"}">
+      <button type="button" ${previewOnly ? "disabled" : ""}>어떤 백엔드 경험이 있나요?</button>
+      <button type="button" ${previewOnly ? "disabled" : ""}>결제 문제를 어떻게 해결했나요?</button>
+      <button type="button" ${previewOnly ? "disabled" : ""}>GraphRAG 프로젝트는 무엇인가요?</button>
     </div>
     <form class="portfolio-chat-form">
       <label class="sr-only" for="portfolio-chat-input">포트폴리오에 관해 질문하기</label>
-      <textarea id="portfolio-chat-input" rows="1" maxlength="1000" placeholder="경력이나 프로젝트에 대해 질문해 주세요"></textarea>
-      <button type="submit" aria-label="질문 전송"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 16-8-5 16-3.5-7.5L4 12Z"/><path d="M11.5 12.5 20 4"/></svg></button>
+      <textarea id="portfolio-chat-input" rows="1" maxlength="1000" placeholder="${previewOnly ? "연결 준비 중입니다" : "경력이나 프로젝트에 대해 질문해 주세요"}" ${previewOnly ? "disabled" : ""}></textarea>
+      <button type="submit" aria-label="질문 전송" ${previewOnly ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 16-8-5 16-3.5-7.5L4 12Z"/><path d="M11.5 12.5 20 4"/></svg></button>
     </form>
   </div>`;
 document.body.append(launcher, dialog);
@@ -73,7 +74,13 @@ function appendMessage(role, content, sources = []) {
   return bubble;
 }
 
-appendMessage("assistant", "안녕하세요. 김도형의 경력과 프로젝트에 대해 궁금한 점을 물어보세요.");
+appendMessage("assistant", previewOnly ? "안녕하세요. 김도형의 포트폴리오를 안내할 챗봇입니다." : "안녕하세요. 김도형의 경력과 프로젝트에 대해 궁금한 점을 물어보세요.");
+if (previewOnly) {
+  const offlinePanel = document.createElement("div");
+  offlinePanel.className = "portfolio-chat-offline";
+  offlinePanel.innerHTML = '<span class="portfolio-chat-offline-icon" aria-hidden="true">✦</span><strong>공개 챗봇 연결을 준비하고 있습니다</strong><p>지금은 경력과 프로젝트를 직접 살펴보실 수 있습니다. 질문 기능이 열리면 이곳에서 답변과 출처를 함께 확인할 수 있습니다.</p><div class="portfolio-chat-offline-links"><a href="/#experience">경력 보기 ↗</a><a href="/#projects">프로젝트 보기 ↗</a></div>';
+  messages.append(offlinePanel);
+}
 
 async function sendQuestion(raw) {
   const question = raw.trim();
@@ -118,7 +125,8 @@ async function sendQuestion(raw) {
 
 launcher.addEventListener("click", () => {
   dialog.showModal();
-  input.focus();
+  if (previewOnly) dialog.querySelector(".portfolio-chat-close").focus();
+  else input.focus();
 });
 dialog.querySelector(".portfolio-chat-close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("close", () => launcher.focus());
@@ -137,5 +145,4 @@ input.addEventListener("keydown", (event) => {
 });
 for (const suggestion of suggestions.querySelectorAll("button")) {
   suggestion.addEventListener("click", () => sendQuestion(suggestion.textContent));
-}
 }

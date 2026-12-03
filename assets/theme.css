@@ -19,7 +19,7 @@
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
-:root[data-theme="pwc"] {
+:root[data-theme="orange"] {
   --paper: #fffaf5;
   --surface: #ffffff;
   --ink: #29201d;
@@ -27,8 +27,8 @@
   --muted: #6d5a50;
   --line: #eadbd0;
   --soft: #f8eee6;
-  --accent: #ad4d00;
-  --accent-dark: #783500;
+  --accent: rgb(253, 81, 8);
+  --accent-dark: #8f2d00;
   --accent-soft: #fff0df;
   --warning: #8b4516;
   --warning-soft: #fff0df;
@@ -91,7 +91,8 @@ button, input { font: inherit; }
 .theme-option { display: flex; align-items: center; width: 100%; gap: .6rem; padding: .55rem .6rem; border: 0; border-radius: 7px; color: var(--ink); background: transparent; text-align: left; cursor: pointer; font-size: .84rem; }
 .theme-option:hover, .theme-option[aria-current="true"] { background: var(--accent-soft); }
 .theme-swatch { width: 1rem; height: 1rem; border-radius: 50%; flex: none; background: var(--swatch); border: 1px solid rgba(0,0,0,.15); }
-:root[data-theme="pwc"] ::selection { background: #ffe0bc; }
+:root[data-theme="orange"] ::selection { background: #ffe0bc; }
+:root[data-theme="orange"] a { color: var(--accent-dark); }
 
 @media (max-width: 700px) {
   .header-inner { width: calc(100% - 2rem); min-height: 3.5rem; gap: .5rem; }

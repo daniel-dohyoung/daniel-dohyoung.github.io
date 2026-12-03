@@ -4,8 +4,14 @@ import "../../assets/theme.css";
 import "./style.css";
 import "./demo.css";
 
-const theme = new URLSearchParams(window.location.search).get("theme")?.toLowerCase();
-if (theme && ["pwc", "ocean", "plum", "slate"].includes(theme)) {
+const themeParam = new URLSearchParams(window.location.search).get("theme")?.toLowerCase();
+const theme = themeParam === "pwc" ? "orange" : themeParam;
+if (themeParam === "pwc") {
+  const normalizedUrl = new URL(location.href);
+  normalizedUrl.searchParams.set("theme", "orange");
+  history.replaceState(null, "", normalizedUrl);
+}
+if (theme && ["orange", "ocean", "plum", "slate"].includes(theme)) {
   document.documentElement.dataset.theme = theme;
   document.addEventListener("click", (event) => {
     const anchor = (event.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
