@@ -232,17 +232,17 @@ if (demoFrame && "ResizeObserver" in window) {
 
 const chatbotScript = document.createElement("script");
 chatbotScript.type = "module";
-chatbotScript.src = new URL("./chatbot.js", document.currentScript.src);
+chatbotScript.src = new URL("./chatbot.js?v=orange-buttons-20261203", document.currentScript.src);
 document.head.append(chatbotScript);
 
 const tourTrigger = toolsPanel.querySelector(".portfolio-tour-trigger");
 if (document.body.classList.contains("home-page")) {
   const tourStyle = document.createElement("link");
   tourStyle.rel = "stylesheet";
-  tourStyle.href = new URL("./tour.css", document.currentScript.src);
+  tourStyle.href = new URL("./tour.css?v=orange-buttons-20261203", document.currentScript.src);
   document.head.append(tourStyle);
   const tourScript = document.createElement("script");
-  tourScript.src = new URL("./tour.js", document.currentScript.src);
+  tourScript.src = new URL("./tour.js?v=orange-buttons-20261203", document.currentScript.src);
   document.head.append(tourScript);
   tourTrigger.addEventListener("click", () => document.dispatchEvent(new Event("portfolio:start-tour")));
 } else {

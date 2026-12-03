@@ -2,7 +2,7 @@ import { CHAT_API_URL } from "./chatbot-config.js";
 
 const style = document.createElement("link");
 style.rel = "stylesheet";
-style.href = new URL("./chatbot.css", import.meta.url);
+style.href = new URL("./chatbot.css?v=orange-buttons-20261203", import.meta.url);
 document.head.append(style);
 
 const localPreview = ["127.0.0.1", "localhost"].includes(location.hostname);
