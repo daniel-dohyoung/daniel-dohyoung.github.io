@@ -75,7 +75,7 @@
   .portfolio-chat-launcher { right: max(.9rem, env(safe-area-inset-right)); bottom: max(.9rem, env(safe-area-inset-bottom)); width: 3.4rem; height: 3.4rem; justify-content: center; padding: 0; }
   .portfolio-chat-launcher span { display: none; }
   .portfolio-chat-dialog { width: calc(100vw - 1rem); height: calc(100dvh - 1rem); border-radius: 15px; }
-  .portfolio-chat-dialog.is-offline { height: min(36rem, calc(100dvh - 1rem)); }
+  .portfolio-chat-dialog.is-offline { height: min(42rem, calc(100dvh - 1rem)); }
   .portfolio-chat-header { padding: .8rem; }
   .portfolio-chat-heading span { font-size: .72rem; }
   .portfolio-chat-notice { padding-inline: .8rem; }
