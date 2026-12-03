@@ -1,0 +1,17 @@
+{
+    # Router: external TCP 80 -> this Mac TCP 8080, 443 -> 8443.
+    http_port 8080
+    https_port 8443
+}
+
+# Replace this with a hostname whose A record tracks the same public IP as ipTIME DDNS.
+# A CNAME to *.iptime.org may inherit that domain's restrictive CAA policy.
+chat.example.com {
+    @portfolio_chat path /api/chat /health
+    handle @portfolio_chat {
+        reverse_proxy 127.0.0.1:8765
+    }
+    handle {
+        respond 404
+    }
+}

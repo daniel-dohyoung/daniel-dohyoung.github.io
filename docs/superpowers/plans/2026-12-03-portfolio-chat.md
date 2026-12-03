@@ -4,9 +4,9 @@
 
 **Goal:** Add a public portfolio chatbot powered by the owner's local Ollama models.
 
-**Architecture:** GitHub Pages loads a floating chat UI that calls a small Python API through HTTPS. The API indexes portfolio sections with `bge-m3`, retrieves relevant sections, and asks `qwen2.5:3b` to answer with source links.
+**Architecture:** GitHub Pages loads a floating chat UI that calls a small Python API through an ipTIME DDNS home connection and Caddy HTTPS reverse proxy. The API indexes portfolio sections with `bge-m3`, retrieves relevant sections, and asks `qwen2.5:3b` to answer with source links.
 
-**Tech Stack:** Static HTML/CSS/JS, Python, FastAPI, httpx, Beautiful Soup, Ollama.
+**Tech Stack:** Static HTML/CSS/JS, Python, FastAPI, httpx, Beautiful Soup, Ollama, ipTIME DDNS, Caddy.
 
 **Spec:** `docs/superpowers/specs/2026-12-03-portfolio-chat-design.md`
 
@@ -45,6 +45,8 @@
 
 **Files:** `chatbot/README.md`, `assets/chatbot-config.js`
 
-- [ ] Establish a stable HTTPS endpoint for the PC service.
+- [ ] Confirm the router's existing DDNS, public WAN IP, local IP reservation, and port forwarding.
+- [ ] Connect an HTTPS hostname whose certificate policy allows Caddy issuance; `iptime.org` itself restricts issuance to the domain owner's ACME account.
+- [ ] Forward TCP 80/443 to Caddy's internal 8080/8443 and verify the public endpoint.
 - [ ] Test the deployed page against the endpoint.
 - [ ] Commit and deploy after the public chat works end to end.

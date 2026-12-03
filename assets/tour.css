@@ -1,0 +1,16 @@
+.portfolio-tour-highlight { position: fixed; z-index: 90; pointer-events: none; border: 2px solid var(--accent); border-radius: 14px; box-shadow: 0 0 0 9999px rgba(15,25,24,.55), 0 0 0 5px var(--accent-soft); transition: top .2s, left .2s, width .2s, height .2s; }
+.portfolio-tour-card { position: fixed; z-index: 91; width: min(21rem, calc(100vw - 2rem)); padding: 1.1rem; border: 1px solid var(--line); border-radius: 15px; color: var(--ink); background: var(--surface); box-shadow: 0 18px 52px rgba(0,0,0,.2); }
+.portfolio-tour-progress { margin: 0 0 .45rem; color: var(--accent-dark); font-size: .75rem; font-weight: 750; }
+.portfolio-tour-card h2 { margin: 0 0 .4rem; font-size: 1.08rem; }
+.portfolio-tour-card p { margin: 0; color: var(--body-ink); font-size: .9rem; line-height: 1.55; }
+.portfolio-tour-actions { display: flex; align-items: center; gap: .45rem; margin-top: 1rem; }
+.portfolio-tour-actions button { min-height: 2.3rem; padding: .42rem .7rem; border: 1px solid var(--line); border-radius: 8px; color: var(--accent-dark); background: var(--surface); cursor: pointer; font-size: .8rem; font-weight: 700; }
+.portfolio-tour-actions button:hover { background: var(--accent-soft); border-color: var(--accent); }
+.portfolio-tour-actions .tour-next { margin-left: auto; color: #fff; border-color: var(--accent-dark); background: var(--accent-dark); }
+.portfolio-tour-actions .tour-next:hover { background: var(--accent); }
+.portfolio-tour-actions button:disabled { opacity: .4; cursor: default; }
+.portfolio-tour-dots { display: flex; gap: .3rem; margin-top: .85rem; }
+.portfolio-tour-dots span { width: .45rem; height: .45rem; border-radius: 50%; background: var(--line); }
+.portfolio-tour-dots span[aria-current="step"] { width: 1.15rem; border-radius: 999px; background: var(--accent); }
+@media (max-width: 700px) { .portfolio-tour-card { left: 1rem !important; top: auto !important; bottom: max(4.5rem, env(safe-area-inset-bottom) + 4.5rem); } }
+@media (prefers-reduced-motion: reduce) { .portfolio-tour-highlight { transition: none; } }

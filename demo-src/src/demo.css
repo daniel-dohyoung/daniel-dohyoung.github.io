@@ -83,3 +83,8 @@ main.page.demo-embedded { width: 100%; padding: .95rem; }
   .demo-choice { min-height: auto; }
   .demo-video-grid { grid-template-columns: 1fr; }
 }
+/* Match the portfolio's URL-selected palette inside the standalone and embedded demo. */
+:root[data-theme="pwc"] { --color-bg: #fffaf5; --color-surface-soft: #f8eee6; --color-text: #29201d; --color-muted: #6d5a50; --color-divider: #eadbd0; --color-accent: #ad4d00; --color-accent-hover: #873900; --color-accent-active: #713100; --color-accent-tint: #fff0df; --color-accent-tint-strong: #ffe0bc; --color-mint: #dc6900; --color-mint-tint: #fff0df; }
+:root[data-theme="ocean"] { --color-bg: #f5f9fb; --color-surface-soft: #eaf2f6; --color-text: #172c39; --color-muted: #536774; --color-divider: #d5e2e9; --color-accent: #126783; --color-accent-hover: #0b4a61; --color-accent-active: #083d50; --color-accent-tint: #e3f3f8; --color-accent-tint-strong: #d5eaf1; --color-mint: #126783; --color-mint-tint: #e3f3f8; }
+:root[data-theme="plum"] { --color-bg: #faf8fb; --color-surface-soft: #f1edf3; --color-text: #2d2332; --color-muted: #675c6b; --color-divider: #e4dce6; --color-accent: #795083; --color-accent-hover: #58345f; --color-accent-active: #48274e; --color-accent-tint: #f3eaf5; --color-accent-tint-strong: #ead9ed; --color-mint: #795083; --color-mint-tint: #f3eaf5; }
+:root[data-theme="slate"] { --color-bg: #f7f8fa; --color-surface-soft: #edf0f3; --color-text: #202833; --color-muted: #596572; --color-divider: #dce1e7; --color-accent: #506982; --color-accent-hover: #344c64; --color-accent-active: #283c50; --color-accent-tint: #e8eef4; --color-accent-tint-strong: #d8e3ee; --color-mint: #506982; --color-mint-tint: #e8eef4; }

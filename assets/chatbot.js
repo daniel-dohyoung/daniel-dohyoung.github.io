@@ -7,6 +7,7 @@ document.head.append(style);
 
 const localPreview = ["127.0.0.1", "localhost"].includes(location.hostname);
 const apiBase = (CHAT_API_URL || (localPreview ? "http://127.0.0.1:8765" : "")).replace(/\/$/, "");
+if (apiBase) {
 const launcher = document.createElement("button");
 launcher.type = "button";
 launcher.className = "portfolio-chat-launcher";
@@ -136,4 +137,5 @@ input.addEventListener("keydown", (event) => {
 });
 for (const suggestion of suggestions.querySelectorAll("button")) {
   suggestion.addEventListener("click", () => sendQuestion(suggestion.textContent));
+}
 }

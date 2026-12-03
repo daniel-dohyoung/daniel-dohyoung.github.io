@@ -2,6 +2,8 @@
 
 이력서와 경력기술서를 바탕으로 작성한 백엔드 경력 소개와 투자 비서 Agent 사이드 프로젝트를 담은 GitHub Pages 사이트입니다.
 
+공개 주소: https://daniel-dohyoung.github.io/
+
 ## 경로
 
 - `index.html` · About, Skills, Experiences, PROJECT, SIDE PROJECT, Background
@@ -10,6 +12,14 @@
 - `demos/graphrag/` · 질문을 선택해 대화와 실제 요청 흐름을 재생하는 데모
 - `demo-src/` · Vue 데모 소스와 해당 시점의 응답·출처·도구 호출·SSE 기록
 - `assets/media/` · [실제 프로젝트](https://github.com/Daniel0915/rag-company-report-py/tree/3fb7442/docs/media)의 화면과 시연 영상
+- `assets/tour.js` · 첫 방문에 나타나는 5단계 둘러보기와 다시 보기 버튼
+- `chatbot/` · 공개 포트폴리오에 답하는 로컬 Ollama API와 입력·출력 가드레일
+
+## 둘러보기와 색상
+
+첫 방문에는 5단계 둘러보기가 열립니다. 왼쪽 아래 **둘러보기** 버튼으로 다시 볼 수 있고 `?tour=1`을 붙여 직접 실행할 수도 있습니다. **색상** 버튼 또는 `?theme=pwc` 같은 주소 매개변수로 포레스트(기본), PwC 오렌지, 오션, 플럼, 슬레이트 테마를 선택할 수 있습니다. 내부 페이지로 이동해도 선택한 색상이 이어집니다.
+
+공개 챗봇 API의 HTTPS 주소가 설정되기 전에는 공개 사이트에 챗봇 버튼을 표시하지 않습니다. 로컬 미리보기에서는 `http://127.0.0.1:8765`의 Ollama API를 사용합니다.
 
 ## 실행 기록
 

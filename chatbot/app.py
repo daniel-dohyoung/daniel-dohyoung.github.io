@@ -12,6 +12,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 
+from chatbot.guardrails import check_input
 from chatbot.model import PortfolioChat
 
 
@@ -28,7 +29,7 @@ class ChatInput(BaseModel):
 def create_app(service=None) -> FastAPI:
     service = service or PortfolioChat()
     app = FastAPI(title="Portfolio Chat", docs_url=None, redoc_url=None, openapi_url=None)
-    allowed_origins = {"https://daniel0915.github.io", "http://127.0.0.1:4173", "http://localhost:4173"}
+    allowed_origins = {"https://daniel0915.github.io", "https://daniel-dohyoung.github.io", "http://127.0.0.1:4173", "http://localhost:4173"}
     allowed_origins.update(origin.strip() for origin in os.getenv("PORTFOLIO_CHAT_ORIGINS", "").split(",") if origin.strip())
     recent_requests: deque[float] = deque()
     concurrency = asyncio.Semaphore(2)
@@ -57,6 +58,10 @@ def create_app(service=None) -> FastAPI:
 
     @app.post("/api/chat")
     async def chat(body: ChatInput):
+        question = body.message.strip()
+        refusal = check_input(question)
+        if refusal:
+            return {"answer": refusal, "sources": []}
         now = time.monotonic()
         while recent_requests and recent_requests[0] < now - 60:
             recent_requests.popleft()
@@ -65,7 +70,7 @@ def create_app(service=None) -> FastAPI:
         recent_requests.append(now)
         try:
             async with concurrency:
-                return await service.answer(body.message.strip(), [item.model_dump() for item in body.history])
+                return await service.answer(question, [item.model_dump() for item in body.history])
         except (httpx.HTTPError, RuntimeError, asyncio.TimeoutError):
             raise HTTPException(status_code=503, detail="지금은 답변할 수 없습니다. 잠시 후 다시 시도해 주세요.") from None
 

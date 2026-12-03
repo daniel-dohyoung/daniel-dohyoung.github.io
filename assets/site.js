@@ -1,3 +1,69 @@
+const themeNames = ["forest", "pwc", "ocean", "plum", "slate"];
+const themeLabels = { forest: "포레스트", pwc: "PwC 오렌지", ocean: "오션", plum: "플럼", slate: "슬레이트" };
+const themeSwatches = { forest: "#2b5d52", pwc: "#dc6900", ocean: "#126783", plum: "#795083", slate: "#506982" };
+const themeFromUrl = new URLSearchParams(location.search).get("theme")?.toLowerCase();
+let activeTheme = themeNames.includes(themeFromUrl) ? themeFromUrl : "forest";
+document.documentElement.dataset.theme = activeTheme;
+
+const toolsPanel = document.createElement("div");
+toolsPanel.className = "portfolio-tools";
+toolsPanel.innerHTML = '<button class="portfolio-tool portfolio-tour-trigger" type="button" aria-label="포트폴리오 둘러보기">둘러보기</button><div class="theme-picker"><button class="portfolio-tool theme-toggle" type="button" aria-expanded="false" aria-controls="portfolio-theme-menu">색상</button><div class="theme-menu" id="portfolio-theme-menu" role="group" aria-label="색상 테마" hidden></div></div>';
+document.body.append(toolsPanel);
+const themeMenu = toolsPanel.querySelector(".theme-menu");
+const themeToggle = toolsPanel.querySelector(".theme-toggle");
+for (const name of themeNames) {
+  const option = document.createElement("button");
+  option.type = "button";
+  option.className = "theme-option";
+  option.dataset.theme = name;
+  option.innerHTML = `<span class="theme-swatch" style="--swatch:${themeSwatches[name]}"></span><span>${themeLabels[name]}</span>`;
+  themeMenu.append(option);
+}
+function syncThemeOptions() {
+  for (const option of themeMenu.querySelectorAll(".theme-option")) {
+    option.setAttribute("aria-current", String(option.dataset.theme === activeTheme));
+  }
+}
+syncThemeOptions();
+themeToggle.addEventListener("click", () => {
+  themeMenu.hidden = !themeMenu.hidden;
+  themeToggle.setAttribute("aria-expanded", String(!themeMenu.hidden));
+});
+themeMenu.addEventListener("click", (event) => {
+  const option = event.target.closest(".theme-option");
+  if (!option) return;
+  activeTheme = option.dataset.theme;
+  document.documentElement.dataset.theme = activeTheme;
+  const url = new URL(location.href);
+  if (activeTheme === "forest") url.searchParams.delete("theme");
+  else url.searchParams.set("theme", activeTheme);
+  history.replaceState(null, "", url);
+  document.dispatchEvent(new Event("portfolio:theme-change"));
+  syncThemeOptions();
+  themeMenu.hidden = true;
+  themeToggle.setAttribute("aria-expanded", "false");
+  themeToggle.focus();
+});
+document.addEventListener("click", (event) => {
+  if (!toolsPanel.querySelector(".theme-picker").contains(event.target)) {
+    themeMenu.hidden = true;
+    themeToggle.setAttribute("aria-expanded", "false");
+  }
+  const anchor = event.target.closest("a[href]");
+  if (!anchor || activeTheme === "forest") return;
+  const url = new URL(anchor.href, location.href);
+  if (url.origin !== location.origin) return;
+  url.searchParams.set("theme", activeTheme);
+  anchor.href = url.href;
+}, true);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !themeMenu.hidden) {
+    themeMenu.hidden = true;
+    themeToggle.setAttribute("aria-expanded", "false");
+    themeToggle.focus();
+  }
+});
+
 const sectionNav = document.querySelector("[data-section-nav]");
 
 for (const duration of document.querySelectorAll("[data-career-start]")) {
@@ -123,6 +189,16 @@ for (const frame of document.querySelectorAll(".case-diagram iframe, .agent-arch
 }
 
 const demoFrame = document.querySelector("[data-demo-frame]");
+if (demoFrame) {
+  const syncDemoTheme = () => {
+    const url = new URL(demoFrame.src);
+    if (activeTheme === "forest") url.searchParams.delete("theme");
+    else url.searchParams.set("theme", activeTheme);
+    if (url.href !== demoFrame.src) demoFrame.src = url.href;
+  };
+  document.addEventListener("portfolio:theme-change", syncDemoTheme);
+  syncDemoTheme();
+}
 if (demoFrame && "ResizeObserver" in window) {
   let demoObserver;
   const initialHash = window.location.hash;
@@ -153,3 +229,22 @@ const chatbotScript = document.createElement("script");
 chatbotScript.type = "module";
 chatbotScript.src = new URL("./chatbot.js", document.currentScript.src);
 document.head.append(chatbotScript);
+
+const tourTrigger = toolsPanel.querySelector(".portfolio-tour-trigger");
+if (document.body.classList.contains("home-page")) {
+  const tourStyle = document.createElement("link");
+  tourStyle.rel = "stylesheet";
+  tourStyle.href = new URL("./tour.css", document.currentScript.src);
+  document.head.append(tourStyle);
+  const tourScript = document.createElement("script");
+  tourScript.src = new URL("./tour.js", document.currentScript.src);
+  document.head.append(tourScript);
+  tourTrigger.addEventListener("click", () => document.dispatchEvent(new Event("portfolio:start-tour")));
+} else {
+  tourTrigger.addEventListener("click", () => {
+    const home = new URL("../", document.currentScript.src);
+    home.searchParams.set("tour", "1");
+    if (activeTheme !== "forest") home.searchParams.set("theme", activeTheme);
+    location.href = home.href;
+  });
+}
