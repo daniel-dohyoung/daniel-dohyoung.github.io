@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Create English copies of the six existing Archify portfolio diagrams."""
+
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TRANSLATIONS = {
+    # ERP profile API
+    "ERP 프로필 API의 Port 기반 의존성 분리": "ERP Profile API: Port-based dependencies",
+    "ERP 프로필 API": "ERP Profile API",
+    "프로필 업무 처리": "Profile logic",
+    "프로필 조회 Port": "Profile query Port",
+    "인증·관계 조회 Port": "Access check Port",
+    "프로필 데이터 저장": "Profile storage",
+    "외부 플랫폼 조회": "External platform",
+    "연결·응답 timeout 및 테스트": "Timeouts and tests",
+    "역할·조직 관계 조회": "Role and organization",
+    "접근 대상까지 서버에서 판정": "Target checked server-side",
+    # Payment recovery
+    "PG 승인 이후 내부 저장 실패 시 자동 취소 흐름": "Automatic cancellation after order-save failure",
+    "결제 승인과 저장": "Payment and order save",
+    "저장 실패 후 복구": "Recovery after save failure",
+    "PG 결제 승인": "Gateway approval",
+    "주문·결제 저장": "Save order and payment",
+    "결제 완료 응답": "Payment success",
+    "내부 롤백": "Internal rollback",
+    "자동 취소 요청": "Cancel approval",
+    "금액·처리 구분": "Amount and request type",
+    "Toss 취소 API": "Toss cancel API",
+    "성공": "Success",
+    "실패": "Failure",
+    # Chat and notifications
+    "웹 채팅과 브라우저 알림 전달 구조": "Web chat and browser notification flow",
+    "보내는 웹 채팅": "Sender web chat",
+    "채팅 메시지 전송": "Send chat message",
+    "송신자 연결 서버": "Sender's server",
+    "채팅 이벤트 발행": "Publish chat event",
+    "서버 간 이벤트 전달": "Cross-server event",
+    "수신자 연결 서버": "Recipient's server",
+    "대기 요청·알림 연결 관리": "Manage pending requests and SSE",
+    "받는 웹 채팅": "Recipient web chat",
+    "Long Polling 응답": "Long Polling response",
+    "SSE 알림 연결": "SSE connection",
+    "브라우저 UUID·탭 ID": "Browser UUID · tab ID",
+    "최근 연결 탭": "Most recent tab",
+    "브라우저 알림 수신": "Browser notification",
+    "메시지 전송": "Message sent",
+    "대기 요청 완료": "Complete pending request",
+    "알림 연결 관리": "Manage notification link",
+    "SSE 알림": "SSE notification",
+    "웹 채팅": "Web chat",
+    "Long Polling 요청은 메시지 도착 또는 시간 초과까지 대기": "Long Polling waits for a message or timeout",
+    "정상 완료·시간 초과·재접속 시 남은 연결 정리": "Clean up on completion, timeout, or reconnection",
+    "브라우저 알림": "Browser notifications",
+    "브라우저와 탭별로 SSE 연결 구분": "Separate SSE links by browser and tab",
+    "최근 연결 탭을 선택하고 heartbeat·종료 시 자원 정리": "Target latest tab; clean up on heartbeat or close",
+    # Shared authentication
+    "4개 서비스 회원·인증 공통화 구조": "Shared authentication across four services",
+    "4개 서비스": "Four services",
+    "가입·로그인·회원 요청": "Sign-up, login, member requests",
+    "공통 회원·인증 API": "Shared member and auth API",
+    "가입·로그인·재발급": "Sign-up, login, renewal",
+    "회원 상태·접근 규칙": "Member state and access rules",
+    "사이트·회원 유형 확인": "Check service and member type",
+    "회원·임직원 정보": "Member and employee data",
+    "SNS·동의·전환 상태": "Social, consent, migration state",
+    "외부 인증": "External verification",
+    "토큰 수명주기": "Token lifecycle",
+    "발급·검증·재발급·폐기": "Issue, verify, renew, revoke",
+    "Refresh Token 상태": "Refresh token state",
+    "공통 요청": "Shared request",
+    "상태·규칙 확인": "Check state and policy",
+    "회원 조회": "Member lookup",
+    "연결·전환 조회": "Link and migration lookup",
+    "소셜·본인인증": "Social and identity verification",
+    "로그인·갱신": "Login and renewal",
+    "Refresh Token 교체·폐기": "Replace or revoke refresh token",
+    "전환 범위": "Migration scope",
+    "4개 서비스의 회원·인증 기능을 공통 API에 연결": "Connected member and auth functions in four services",
+    "기존 아이디와 통합 후 이메일·SNS 로그인 경로를 단계적으로 운영": "Staged legacy ID and new email or social login",
+    "결과": "Outcomes",
+    "로그인 유지시간 6시간 → 최소 2개월": "Login: 6 hours to at least 2 months",
+    "회원 통합 전환율 약 20% (2024.12.23~2025.01.13)": "About 20% migrated (Dec 23, 2024–Jan 13, 2025)",
+    # Kafka push
+    "Kafka 대량 푸시 처리 구조의 개선 전후": "Kafka bulk push: before and after",
+    "개선 전": "Before",
+    "개선 후": "After",
+    "기존·대량 푸시": "Regular and bulk pushes",
+    "같은 처리 경로": "Shared processing path",
+    "공유 컨슈머": "Shared consumer",
+    "한 경로에서 처리": "Single path",
+    "메시지별 DB 작업": "Per-message DB work",
+    "조회·변경·발송": "Read, update, send",
+    "다음 폴링 지연": "Next poll delayed",
+    "처리시간 증가": "Long processing time",
+    "작업 재배정": "Work reassigned",
+    "리밸런싱·재처리": "Rebalance and retry",
+    "중복 발송": "Duplicate sends",
+    "채팅 기능에도 영향": "Chat also affected",
+    "대량 알림": "Bulk notifications",
+    "기존 푸시와 분리": "Separate from regular pushes",
+    "전용 토픽": "Dedicated topic",
+    "전용 컨슈머 그룹": "Dedicated consumer group",
+    "일괄 처리 리스너": "Batch listener",
+    "여러 건을 묶어 처리": "Process messages in batches",
+    "DB 일괄 작업": "Batch DB work",
+    "조회·변경 통합": "Grouped reads and updates",
+    "대량 발송": "Bulk sending",
+    "즉시·예약 / 개인·단체": "Immediate/scheduled, individual/group",
+    "발송 테스트": "Send test",
+    "약 5,000건 · 약 20초": "About 5,000 sends · about 20 sec",
+    "개선 전 장애": "Before: incident",
+    "건별 DB 처리로 Kafka 폴링 지연": "Per-message DB work delayed Kafka polling",
+    "작업 재배정 후 중복 발송과 채팅 영향": "Reassignment caused duplicate sends and chat impact",
+    "개선 후 확인": "After: verified",
+    "기존 푸시는 기존 토픽·컨슈머 그룹 유지": "Regular pushes kept their existing topic and consumer group",
+    "약 5,000건 테스트에서 약 20초, 재배정·다른 기능 영향 없음": "About 20 sec for 5,000 sends; no reassignment or other impact in test",
+    # Investment Research Agent
+    "투자 비서 Agent: DeepSeek 요청 경로": "Investment Research Agent: request path",
+    "Vue 채팅": "Vue chat",
+    "질문·기업 코드 / 흐름 표시": "Question, company code, flow UI",
+    "FastAPI 스트림": "FastAPI stream",
+    "질문·답변 Guardrails": "Question and answer safeguards",
+    "도구 선택·최종 답변": "Tool choice and final answer",
+    "인자 검증·호출 기록": "Argument checks and call log",
+    "기업별 공시·뉴스·관계": "Company filings, news, relationships",
+    "외부 MCP 도구": "External MCP tools",
+    "검색·관계 조회": "Search and graph query",
+    "응답과 실행 기록": "Answer and execution trace",
+    "도구 결과를 모델에 돌려 추가 호출 또는 답변을 결정": "Return tool results to the model for next call or answer",
+    "FastAPI가 단계별 flow 이벤트와 최종 answer를 SSE로 전송": "FastAPI streams flow events and final answer over SSE",
+    "데이터와 외부 조회": "Data and external lookups",
+    "공시·뉴스 본문과 기업 관계는 Neo4j에서 조회": "Query filings, news, and relationships in Neo4j",
+    "배당·시세 등은 필요할 때 외부 MCP 도구 호출": "Call external MCP tools for dividends and prices as needed",
+}
+
+DIAGRAMS = [
+    ".archify/architecture-erp-profile-port-20261202-232401/erp-profile-port.html",
+    ".archify/workflow-toss-auto-cancel-20261202-232113/toss-auto-cancel.html",
+    ".archify/architecture-web-chat-notifications-20261203-095359/web-chat-notifications.html",
+    ".archify/architecture-member-auth-20261203-100004/member-auth.html",
+    ".archify/workflow-kafka-push-before-after-20261202-233712/kafka-push-before-after.html",
+    ".archify/architecture-graphrag-agent-20261203-094651/graphrag-agent.html",
+]
+
+for relative in DIAGRAMS:
+    source = ROOT / relative
+    text = source.read_text(encoding="utf-8")
+    for korean, english in sorted(TRANSLATIONS.items(), key=lambda item: -len(item[0])):
+        text = text.replace(korean, english)
+    text = text.replace('<html lang="ko"', '<html lang="en"')
+    text = re.sub(r"[ \t]+$", "", text, flags=re.MULTILINE)
+    output = source.with_name(source.stem + ".en.html")
+    output.write_text(text, encoding="utf-8")
+    leftovers = sorted(set(re.findall(r"[가-힣]+", text)))
+    print(output.relative_to(ROOT), "remaining Korean tokens:", leftovers[:20], "count:", len(leftovers))

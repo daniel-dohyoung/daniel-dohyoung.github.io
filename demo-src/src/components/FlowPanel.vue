@@ -1,8 +1,8 @@
 <template>
-  <section :class="['card', 'elev-sm', 'flow-panel', { collapsed, wide: wide && !collapsed }]" aria-label="요청 흐름">
+  <section :class="['card', 'elev-sm', 'flow-panel', { collapsed, wide: wide && !collapsed }]" :aria-label="t('요청 흐름', 'Request flow')">
     <header class="flow-head">
       <div>
-        <div class="card-title">요청 흐름</div>
+        <div class="card-title">{{ t('요청 흐름', 'Request flow') }}</div>
         <p class="flow-status" aria-live="polite">
           <template v-if="current">
             <span class="flow-dot" aria-hidden="true"></span>
@@ -10,23 +10,23 @@
             <span class="text-muted"> · {{ seconds(elapsed) }}</span>
           </template>
           <template v-else-if="summary">{{ summary }}</template>
-          <span v-else class="text-muted">질문을 보내면 요청이 지나가는 곳이 여기 표시됩니다.</span>
+          <span v-else class="text-muted">{{ t('질문을 보내면 요청이 지나가는 곳이 여기 표시됩니다.', 'Choose a question to see its request path here.') }}</span>
         </p>
       </div>
       <div class="flow-actions">
         <button v-if="!collapsed" type="button" class="btn flow-toggle" :aria-pressed="wide" @click="toggleWide">
-          {{ wide ? "나란히 보기" : "넓게 보기" }}
+          {{ wide ? t('나란히 보기', 'Side by side') : t('넓게 보기', 'Wider view') }}
         </button>
         <button type="button" class="btn flow-toggle" :aria-expanded="!collapsed" @click="toggle">
-          {{ collapsed ? "펼치기" : "접기" }}
+          {{ collapsed ? t('펼치기', 'Expand') : t('접기', 'Collapse') }}
         </button>
       </div>
     </header>
 
     <template v-if="!collapsed">
       <ul class="flow-legend">
-        <li v-for="(label, kind) in KIND_LABEL" :key="kind"><i :class="`k-${kind}`"></i>{{ label }}</li>
-        <li><i class="k-active"></i>지금 실행 중</li>
+        <li v-for="(label, kind) in KIND_LABEL" :key="kind"><i :class="`k-${kind}`"></i>{{ isEnglish ? englishKindLabel(kind) : label }}</li>
+        <li><i class="k-active"></i>{{ t('지금 실행 중', 'Running now') }}</li>
       </ul>
 
       <svg :viewBox="VIEWBOX" class="flow-graph" role="img" :aria-label="graphLabel">
@@ -47,9 +47,9 @@
           :transform="`translate(${n.x - NODE_W / 2},${n.y - NODE_H / 2})`"
         >
           <rect :width="NODE_W" :height="NODE_H" rx="10" />
-          <text :x="NODE_W / 2" y="15" class="n-type">{{ n.type }}</text>
-          <text :x="NODE_W / 2" y="32" class="n-ko">{{ n.ko }}</text>
-          <text :x="NODE_W / 2" y="47" class="n-en">({{ n.en }})</text>
+          <text :x="NODE_W / 2" y="15" class="n-type">{{ isEnglish ? englishKindLabel(n.kind) : n.type }}</text>
+          <text :x="NODE_W / 2" y="32" class="n-ko">{{ isEnglish ? n.en : n.ko }}</text>
+          <text v-if="!isEnglish" :x="NODE_W / 2" y="47" class="n-en">({{ n.en }})</text>
         </g>
       </svg>
 
@@ -59,12 +59,12 @@
             <span class="flow-time">+{{ seconds(s.startMs) }}</span>
             <span class="flow-title">{{ s.title }}</span>
             <span class="flow-path">{{ label(s.from) }} → {{ label(s.node) }}</span>
-            <span class="flow-took">{{ s.state === "error" ? (s.endMs === null ? "중단" : "실패") : s.endMs === null ? "실행 중" : seconds(s.endMs - s.startMs) }}</span>
+            <span class="flow-took">{{ s.state === "error" ? (s.endMs === null ? t('중단', 'Stopped') : t('실패', 'Failed')) : s.endMs === null ? t('실행 중', 'Running') : seconds(s.endMs - s.startMs) }}</span>
           </button>
           <dl v-if="open.has(s.id)" class="flow-detail">
             <template v-for="(v, k) in s.detail" :key="k">
-              <dt>{{ k }}</dt>
-              <dd>{{ v }}</dd>
+              <dt>{{ isEnglish ? (detailLabels[k] ?? k) : k }}</dt>
+              <dd>{{ englishTraceValue(v) }}</dd>
             </template>
           </dl>
         </li>
@@ -77,6 +77,18 @@
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from "vue";
 import { KIND_LABEL, NODES, NODE_H, NODE_W, REGIONS, BASE_EDGES, VIEWBOX, edgeKey, edgePath } from "../flowGraph";
 import { extraEdges, flowStore, graphState, steps } from "../flowStore";
+import { detailLabels, englishTraceValue, isEnglish, t } from "../language";
+
+const englishKinds: Record<string, string> = {
+  client: "Client", app: "Application", guard: "Safeguards", tool: "Tool",
+  model: "Model", mcp: "MCP server", db: "Database", ext: "External API",
+};
+const englishKindLabel = (kind: string) => englishKinds[kind] ?? kind;
+const englishRegions: Record<string, string> = {
+  "클라이언트": "Client", "애플리케이션 · FastAPI 서버 프로세스": "Application · FastAPI server",
+  "LLM · 임베딩": "Models and embeddings", "Claude CLI가 띄움": "Started by Claude CLI",
+  "외부 MCP 서버 (uvx)": "External MCP servers (uvx)", "외부 API": "External APIs",
+};
 
 // 접힘·넓게 보기 상태는 브라우저에 기억한다. 저장소를 못 쓰면 이번 화면에서만 기억한다.
 const readFlag = (key: string) => {
@@ -127,6 +139,7 @@ const regionBoxes = computed(() =>
     const top = 22;
     return {
       ...r,
+      label: isEnglish ? (englishRegions[r.label] ?? r.label) : r.label,
       x: Math.min(...xs) - NODE_W / 2 - pad,
       y: Math.min(...ys) - NODE_H / 2 - pad - top,
       w: Math.max(...xs) - Math.min(...xs) + NODE_W + pad * 2,
@@ -145,11 +158,11 @@ const summary = computed(() => {
   if (!started.value || flowStore.running) return "";
   const last = flowStore.events[flowStore.events.length - 1];
   const head =
-    flowStore.outcome === "disconnected" ? "중단 · 연결이 끊겼습니다" : flowStore.outcome === "error" ? "실패" : "완료";
+    flowStore.outcome === "disconnected" ? t("중단 · 연결이 끊겼습니다", "Stopped · connection lost") : flowStore.outcome === "error" ? t("실패", "Failed") : t("완료", "Complete");
   const failed = flowStore.outcome === "answer" && visibleSteps.value.some((s) => s.state === "error");
-  return `${head} · ${seconds(last.t_ms)} · ${visibleSteps.value.length}단계${failed ? " · 실패한 단계 있음" : ""}`;
+  return `${head} · ${seconds(last.t_ms)} · ${visibleSteps.value.length}${t("단계", " steps")}${failed ? t(" · 실패한 단계 있음", " · one or more steps failed") : ""}`;
 });
-const graphLabel = computed(() => (current.value ? `지금 ${label(current.value.node)} 실행 중` : "요청 흐름 그림"));
+const graphLabel = computed(() => (current.value ? `${isEnglish ? "Running" : "지금"} ${label(current.value.node)}${isEnglish ? "" : " 실행 중"}` : t("요청 흐름 그림", "Request flow diagram")));
 
 // 지난 시간 표시는 0.1초마다 다시 그린다
 const now = ref(performance.now());
@@ -185,11 +198,11 @@ watch(
 );
 
 function seconds(ms: number) {
-  return `${(ms / 1000).toFixed(2)}초`;
+  return `${(ms / 1000).toFixed(2)}${t("초", "s")}`;
 }
 function label(id: string | null) {
   if (!id) return "-";
-  return NODES[id]?.ko ?? id;
+  return (isEnglish ? NODES[id]?.en : NODES[id]?.ko) ?? id;
 }
 </script>
 

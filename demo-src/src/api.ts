@@ -1,4 +1,6 @@
 import captured from "./recordings.json";
+import { englishAnswers } from "./englishAnswers";
+import { detailLabels, englishFlowTitle, englishTraceValue, isEnglish } from "./language";
 
 export interface SourceItem {
   corpName: string | null;
@@ -60,7 +62,29 @@ export interface Recording {
   };
 }
 
-export const recordings = captured as unknown as Recording[];
+const originalRecordings = captured as unknown as Recording[];
+export const recordings: Recording[] = isEnglish
+  ? originalRecordings.map((recording) => {
+      const copy = englishAnswers[recording.id];
+      if (!copy) return recording;
+      return {
+        ...recording,
+        label: copy.label,
+        question: copy.question,
+        evaluation: recording.evaluation ? {
+          ...recording.evaluation,
+          expectedAnswer: copy.expectedAnswer ?? recording.evaluation.expectedAnswer,
+        } : undefined,
+        events: recording.events.map((event) => event.kind === "answer"
+          ? { ...event, data: { ...event.data, answer: copy.answer } }
+          : { ...event, data: {
+              ...event.data,
+              title: englishFlowTitle(event.data.title),
+              detail: Object.fromEntries(Object.entries(event.data.detail).map(([key, value]) => [detailLabels[key] ?? key, englishTraceValue(value)])),
+            } }),
+      };
+    })
+  : originalRecordings;
 
 function wait(ms: number) {
   return new Promise<void>((resolve) => window.setTimeout(resolve, ms));
@@ -73,7 +97,7 @@ export async function streamChat(
   const recording = recordings.find((item) =>
     item.question === request.question && item.corpCode === request.corpCode,
   );
-  if (!recording) throw new Error("질문 목록에서 실행 기록을 선택해 주세요.");
+  if (!recording) throw new Error(isEnglish ? "Choose a recorded question from the list." : "질문 목록에서 실행 기록을 선택해 주세요.");
 
   // Compress empty gaps for the replay and keep the recorded timestamps in the flow graph.
   let previousTime = 0;
@@ -84,5 +108,5 @@ export async function streamChat(
     previousTime = eventTime;
     onFlow(event.data);
   }
-  throw new Error("실행 기록에서 답변을 찾지 못했습니다.");
+  throw new Error(isEnglish ? "No answer was found in the recording." : "실행 기록에서 답변을 찾지 못했습니다.");
 }

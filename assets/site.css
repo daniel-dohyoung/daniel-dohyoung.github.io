@@ -1,4 +1,5 @@
 .agent-detail { scroll-behavior: auto; }
+.portfolio-chat-launcher { display: none !important; }
 body { line-height: 1.66; font-size: 16px; }
 h1, h2, h3, h4, p, dl, figure { margin: 0; }
 h1, h2, h3, h4 { line-height: 1.19; letter-spacing: -.037em; text-wrap: balance; }
@@ -93,6 +94,11 @@ a.button.primary:hover { background: var(--accent); }
 .skill-list dd { margin: 0; color: var(--body-ink); }
 .site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1rem; padding: 1.4rem 0 2.6rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
 .site-footer a { font-weight: 650; }
+.english-experience { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.english-experience li { padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.english-experience strong, .english-experience span { display: block; }
+.english-experience span { margin-top: .2rem; color: var(--muted); font-size: .9rem; }
+.english-experience p { margin: .55rem 0 0; color: var(--body-ink); }
 
 .project-shell { display: grid; grid-template-columns: 10.7rem minmax(0, 1fr); align-items: start; gap: clamp(1.4rem, 4vw, 3.2rem); padding-top: 3.15rem; }
 .project-toc { position: sticky; top: 5.3rem; border-left: 1px solid var(--line); }

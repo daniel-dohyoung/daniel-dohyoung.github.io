@@ -1,9 +1,12 @@
 const themeNames = ["forest", "orange", "ocean", "plum", "slate"];
 const themeLabels = { forest: "포레스트", orange: "오렌지", ocean: "오션", plum: "플럼", slate: "슬레이트" };
 const themeSwatches = { forest: "#2b5d52", orange: "rgb(253, 81, 8)", ocean: "#126783", plum: "#795083", slate: "#506982" };
-const themeFromUrl = new URLSearchParams(location.search).get("theme")?.toLowerCase();
+const urlParams = new URLSearchParams(location.search);
+const themeFromUrl = urlParams.get("theme")?.toLowerCase();
+const activeLanguage = urlParams.get("lang")?.toLowerCase() === "en" ? "en" : "ko";
 let activeTheme = themeNames.includes(themeFromUrl) ? themeFromUrl : "forest";
 document.documentElement.dataset.theme = activeTheme;
+if (activeLanguage === "en") portfolioEnglish.render();
 if (themeFromUrl && !themeNames.includes(themeFromUrl)) {
   const normalizedUrl = new URL(location.href);
   normalizedUrl.searchParams.delete("theme");
@@ -13,16 +16,30 @@ if (themeFromUrl && !themeNames.includes(themeFromUrl)) {
 const toolsPanel = document.createElement("div");
 toolsPanel.className = "portfolio-tools";
 const hasTour = Boolean(document.body.dataset.tour);
-toolsPanel.innerHTML = (hasTour ? '<button class="portfolio-tool portfolio-tour-trigger" type="button" aria-label="이 페이지 둘러보기">둘러보기</button>' : "") + '<div class="theme-picker"><button class="portfolio-tool theme-toggle" type="button" aria-expanded="false" aria-controls="portfolio-theme-menu">색상</button><div class="theme-menu" id="portfolio-theme-menu" role="group" aria-label="색상 테마" hidden></div></div>';
+toolsPanel.innerHTML = (hasTour ? '<button class="portfolio-tool portfolio-tour-trigger" type="button" aria-label="이 페이지 둘러보기">둘러보기</button>' : "") + '<div class="theme-picker"><button class="portfolio-tool theme-toggle" type="button" aria-expanded="false" aria-controls="portfolio-theme-menu">색상</button><div class="theme-menu" id="portfolio-theme-menu" role="group" aria-label="색상 테마" hidden></div></div><button class="portfolio-tool language-toggle" type="button"></button>';
 document.body.append(toolsPanel);
+const languageToggle = toolsPanel.querySelector(".language-toggle");
+languageToggle.textContent = activeLanguage === "en" ? "한국어" : "English";
+languageToggle.setAttribute("aria-label", activeLanguage === "en" ? "한국어로 보기" : "View in English");
+languageToggle.addEventListener("click", () => {
+  const url = new URL(location.href);
+  if (activeLanguage === "en") url.searchParams.delete("lang");
+  else url.searchParams.set("lang", "en");
+  location.assign(url.href);
+});
 const themeMenu = toolsPanel.querySelector(".theme-menu");
 const themeToggle = toolsPanel.querySelector(".theme-toggle");
+if (activeLanguage === "en") {
+  themeToggle.textContent = "Color";
+  themeToggle.setAttribute("aria-label", "Choose a color theme");
+  themeMenu.setAttribute("aria-label", "Color theme");
+}
 for (const name of themeNames) {
   const option = document.createElement("button");
   option.type = "button";
   option.className = "theme-option";
   option.dataset.theme = name;
-  option.innerHTML = `<span class="theme-swatch" style="--swatch:${themeSwatches[name]}"></span><span>${themeLabels[name]}</span>`;
+  option.innerHTML = `<span class="theme-swatch" style="--swatch:${themeSwatches[name]}"></span><span>${activeLanguage === "en" ? name[0].toUpperCase() + name.slice(1) : themeLabels[name]}</span>`;
   themeMenu.append(option);
 }
 function syncThemeOptions() {
@@ -56,10 +73,11 @@ document.addEventListener("click", (event) => {
     themeToggle.setAttribute("aria-expanded", "false");
   }
   const anchor = event.target.closest("a[href]");
-  if (!anchor || activeTheme === "forest") return;
+  if (!anchor) return;
   const url = new URL(anchor.href, location.href);
   if (url.origin !== location.origin) return;
-  url.searchParams.set("theme", activeTheme);
+  if (activeTheme !== "forest") url.searchParams.set("theme", activeTheme);
+  if (activeLanguage === "en") url.searchParams.set("lang", "en");
   anchor.href = url.href;
 }, true);
 document.addEventListener("keydown", (event) => {
@@ -230,11 +248,6 @@ if (demoFrame && "ResizeObserver" in window) {
   demoFrame.addEventListener("load", fitDemo);
   fitDemo();
 }
-
-const chatbotScript = document.createElement("script");
-chatbotScript.type = "module";
-chatbotScript.src = new URL("./chatbot.js?v=orange-buttons-20261203", document.currentScript.src);
-document.head.append(chatbotScript);
 
 if (hasTour) {
   const tourStyle = document.createElement("link");

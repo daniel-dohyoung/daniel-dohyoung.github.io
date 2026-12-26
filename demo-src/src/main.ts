@@ -4,6 +4,13 @@ import "../../assets/theme.css";
 import "./style.css";
 import "../../assets/tour.css";
 import "./demo.css";
+import { isEnglish } from "./language";
+
+if (isEnglish) {
+  document.documentElement.lang = "en";
+  document.title = "Investment Research Agent demo | Dohyoung Kim";
+  document.querySelector('meta[name="description"]')?.setAttribute("content", "Explore recorded research-agent answers, tool calls, and request flows in English.");
+}
 
 const themeParam = new URLSearchParams(window.location.search).get("theme")?.toLowerCase();
 const theme = themeParam && ["orange", "ocean", "plum", "slate"].includes(themeParam) ? themeParam : null;

@@ -1,9 +1,9 @@
 <template>
-  <button class="demo-tour-trigger" type="button" @click="start">데모 사용법 둘러보기 <span aria-hidden="true">↗</span></button>
+  <button class="demo-tour-trigger" type="button" @click="start">{{ t('데모 사용법 둘러보기', 'How to use this demo') }} <span aria-hidden="true">↗</span></button>
   <Teleport to="body">
     <template v-if="current >= 0">
       <div class="portfolio-tour-highlight demo-tour-highlight" :style="highlightStyle" aria-hidden="true"></div>
-      <section ref="card" class="portfolio-tour-card demo-tour-card" :style="cardStyle" role="dialog" aria-modal="true" aria-label="투자 비서 데모 둘러보기">
+      <section ref="card" class="portfolio-tour-card demo-tour-card" :style="cardStyle" role="dialog" aria-modal="true" :aria-label="t('투자 비서 데모 둘러보기', 'Research agent demo tour')">
         <p class="portfolio-tour-progress">{{ current + 1 }} / {{ steps.length }}</p>
         <h2>{{ steps[current].title }}</h2>
         <p class="portfolio-tour-description">{{ steps[current].body }}</p>
@@ -11,9 +11,9 @@
           <span v-for="(_, index) in steps" :key="index" :aria-current="index === current ? 'step' : undefined"></span>
         </div>
         <div class="portfolio-tour-actions">
-          <button type="button" @click="close">건너뛰기</button>
-          <button type="button" :disabled="current === 0" @click="move(-1)">이전</button>
-          <button ref="nextButton" type="button" class="tour-next" @click="current === steps.length - 1 ? close() : move(1)">{{ current === steps.length - 1 ? '완료' : '다음' }}</button>
+          <button type="button" @click="close">{{ t('건너뛰기', 'Skip') }}</button>
+          <button type="button" :disabled="current === 0" @click="move(-1)">{{ t('이전', 'Previous') }}</button>
+          <button ref="nextButton" type="button" class="tour-next" @click="current === steps.length - 1 ? close() : move(1)">{{ current === steps.length - 1 ? t('완료', 'Done') : t('다음', 'Next') }}</button>
         </div>
       </section>
     </template>
@@ -22,13 +22,14 @@
 
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import { isEnglish, t } from "../language";
 
-const storageKey = "graphrag-demo-tour-seen-v1";
+const storageKey = `graphrag-demo-tour-seen-v1-${isEnglish ? 'en' : 'ko'}`;
 const steps = [
-  { target: ".demo-choice", title: "질문을 선택하세요", body: "예시 질문을 누르면 실제 실행 기록의 답변과 요청 흐름을 볼 수 있습니다." },
-  { target: ".chat-column > .panel", title: "답변과 출처 확인", body: "선택한 질문의 답변이 채팅에 나타납니다. 답변 아래에는 사용한 출처도 표시됩니다." },
-  { target: ".flow-head", title: "요청 흐름 살펴보기", body: "모델과 도구가 거친 단계를 그림과 실행 로그에서 확인하세요. 단계 제목을 누르면 세부 정보가 열립니다." },
-  { target: "#videos .demo-section-heading", title: "실제 앱 시연", body: "아래 영상에서는 개발 중 실제 앱에서 녹화한 요청 흐름과 도구 호출을 볼 수 있습니다." },
+  { target: ".demo-choice", title: t("질문을 선택하세요", "Choose a question"), body: t("예시 질문을 누르면 실제 실행 기록의 답변과 요청 흐름을 볼 수 있습니다.", "Choose an example to replay its answer and request flow.") },
+  { target: ".chat-column > .panel", title: t("답변과 출처 확인", "Read the answer and sources"), body: t("선택한 질문의 답변이 채팅에 나타납니다. 답변 아래에는 사용한 출처도 표시됩니다.", "The answer appears in chat, with source references below when available.") },
+  { target: ".flow-head", title: t("요청 흐름 살펴보기", "Explore the request flow"), body: t("모델과 도구가 거친 단계를 그림과 실행 로그에서 확인하세요. 단계 제목을 누르면 세부 정보가 열립니다.", "The diagram and trace show model and tool steps. Open a step to inspect its details.") },
+  { target: "#videos .demo-section-heading", title: t("실제 앱 시연", "Recorded app videos"), body: t("아래 영상에서는 개발 중 실제 앱에서 녹화한 요청 흐름과 도구 호출을 볼 수 있습니다.", "Watch the original app recordings of request flows and tool calls below.") },
 ];
 
 const current = ref(-1);

@@ -38,7 +38,7 @@ export const NODES: Record<string, FlowNode> = {
   mcp_krx: { x: 886, y: 694, kind: "mcp", type: "MCP 서버", ko: "시세 MCP 서버", en: "pykrx-mcp" },
   neo4j: { x: 1060, y: 440, kind: "db", type: "DB", ko: "그래프·벡터 DB", en: "Neo4j" },
   dartapi: { x: 1060, y: 552, kind: "ext", type: "외부 API", ko: "전자공시 API", en: "OpenDART" },
-  krx: { x: 1060, y: 694, kind: "ext", type: "외부 API", ko: "시세 데이터", en: "KRX·네이버 금융" },
+  krx: { x: 1060, y: 694, kind: "ext", type: "외부 API", ko: "시세 데이터", en: "KRX · Naver Finance" },
   tavily: { x: 1060, y: 756, kind: "ext", type: "외부 API", ko: "웹 검색 API", en: "Tavily" },
 };
 

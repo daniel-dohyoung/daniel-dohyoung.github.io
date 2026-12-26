@@ -96,6 +96,11 @@ button, input { font: inherit; }
 :root[data-theme="orange"] ::selection { background: #ffe0bc; }
 :root[data-theme="orange"] a { color: var(--accent-dark); }
 
+@media (max-width: 900px) {
+  .header-nav { flex-wrap: wrap; justify-content: flex-end; gap: 0 .64rem; }
+  .wordmark span { display: none; }
+}
+
 @media (max-width: 700px) {
   .header-inner { width: calc(100% - 2rem); min-height: 3.5rem; gap: .5rem; }
   .header-nav { flex-wrap: wrap; justify-content: flex-end; gap: 0 .64rem; }
